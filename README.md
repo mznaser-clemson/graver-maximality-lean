@@ -8,8 +8,9 @@ The theorem states that, for any finite graph, the generic 3-dimensional rigidit
 
 ## Contents
 
-| Folder | Contents |
+| Item | Contents |
 |---|---|
+| [`paper.pdf`](paper.pdf) | The paper (arXiv submission version). |
 | [`lean/`](lean) | Lean 4 sources (315 modules), build script, and build and audit logs. Start with [`lean/README.md`](lean/README.md). |
 | [`appendix-evidence/`](appendix-evidence) | Working notes, manuscript sources D1 to D8, activity register, and the script that reproduces Tables A.1 and A.2. |
 
@@ -35,4 +36,4 @@ python -B verify.py
 
 ## License
 
-The files are released under the Apache License 2.0. See [`LICENSE`](LICENSE).
+Except for `paper.pdf`, the files are released under the Apache License 2.0. See [`LICENSE`](LICENSE). The Apache license does not cover `paper.pdf`, whose copyright remains with the author.
