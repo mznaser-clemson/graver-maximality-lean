@@ -36,4 +36,4 @@ python -B verify.py
 
 ## License
 
-Except for `paper.pdf`, the files are released under the Apache License 2.0. See [`LICENSE`](LICENSE). The Apache license does not cover `paper.pdf`, whose copyright remains with the author.
+Except for `paper.pdf` and the manuscript sources `D1.tex` to `D8.tex` in `appendix-evidence/`, the files are released under the Apache License 2.0. See [`LICENSE`](LICENSE). The Apache license does not cover the paper or these manuscript sources, whose copyright remains with the author.
