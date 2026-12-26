@@ -1,0 +1,128 @@
+# A candidate closing argument for Graver's conjecture in dimension three
+
+December 25, 2026. Codex lead, integrating the new arguments of singles, closecofactor and closeglobal. **Internal conditional proof.** The argument reaches a contradiction from the earlier project lemmas listed here. No one outside the project has checked the chain. The individual new steps have internal non-author readings. These qualifications matter for a claim about every order.
+
+## The claim and the route
+
+Write $R$ for the generic three-dimensional rigidity matroid and $C$ for the generic quadratic cofactor matroid $C^1_2$. The target is $R=C$ on every finite set of ordinary edges. By the weak order recorded in the [coverage audit](../2026-12-19-strategy-coverage/REPORT.md), a first failure supplies a $C$-independent $R$-dependent graph on a minimum number $n$ of vertices. The two matroids agree on fewer vertices. Complete to a $C$-basis $G$, with $3n-6$ edges. There are two options for invoking the previous work.
+
+1. The [selected full-circuit reduction](../2026-12-19-strategy-lead/AUDIT.md) supplies such a $G$ which is itself a spatial circuit, with pairwise nonadjacent lows. This route uses the conditional earlier positive-deficit exclusions, including the transfer argument. Use the payments of [December 19](../2026-12-19-L-lead/REPORT.md) unchanged for the non-pivot lows.
+2. The [alternative basis argument](agents/auditsix/CHARGE.md) explains the inputs for using the payments on a suitably optimized basis without assuming full circuit support. This route avoids the positive-deficit exclusions. The two routes use different witnesses. Neither assumes that the two tight groups of the earlier reduction can be simultaneously pinned.
+
+Both finish by proving that **all** degree-five vertices can distribute one unit each to higher-degree vertices while respecting capacity $d-6$. The previous charge proof did this for the affine vertices. The new issue is paying half a unit at each of the two movers of a pivot, including when a mover also sees a non-pivot vertex. The key is the following pair of inequalities for a vertex of degree $d$ serving $m>0$ pivots as mover and adjacent to $t>0$ non-pivot lows.
+$$
+d\ge8,\qquad d=8\ \Longrightarrow\ m+t\le5.
+$$
+
+## 1. Earlier local inputs
+
+Use a generic real placement. Motion dimensions are taken modulo rigid motions. On a first bad basis the minimum degree is five, the nontrivial motion $u$ is unique up to scale, and deletion of a low $x$ leaves an independent graph with two motions. Write $\Phi=\operatorname{cl}_R G$. A pair is in $\Phi$ exactly when $u$ keeps its distance to first order. Deleting lows retains all implied pairs on the remaining labels. See [team dossier A1–A4](../2026-12-25-fable-team-run/DOSSIER.md) and [its review](../2026-12-25-fable-team-run/agents/R4-reader/REVIEW.md). We use these specific statements.
+
+* A low has degree five. A non-pivot low $x$ has no triangle of $\Phi$ in $N(x)$, has no low neighbor, and every motion of $G-x$ is affine in augmented coordinates on $N(x)$. If $x,j$ are distinct non-pivot lows, every motion of $G-x$ is also affine on $N(j)$ by [A1(b)](../2026-12-25-fable-team-run/agents/R3-affine/REPORT.md) applied just to the pair. For $G-x$ the gain of $K(N(x))$ is two. Indeed it completes the smaller graph to rigidity by cofactor independence and rank transfer.
+* A pivot low $c$ has a triangle $T_c$ and two movers $v,w$. In the frame of the triangle on $G-c$, their velocities are proportional with fixed nonzero ratio and lie perpendicular to $p_v-p_w$. On $u$ both are nonzero, and $c$ is fixed by its triangle spokes. For any nonadjacent low $x$, $K(N(c))$ gains one over $G-x$ by [T3, Theorem X(b)](../2026-12-25-fable-twenty-proof/agents/T3-pivot-down/REPORT.md). Movers have degree at least seven. Pivots sharing a mover are nonadjacent by [Proposition 3(d)](../2026-12-25-fable-team-run/agents/R1-X-connector/REPORT.md). If $m\ge2$ then $m\le d-5$ by [Theorem H7](../2026-12-25-fable-team-run/agents/R3-X-connector/REPORT.md).
+* On at most $n-2$ old labels, adding a fresh vertex on five spokes gives five independent rows over the old graph unless the neighbors already contain an implied four-clique or their clique gains at most one. In the latter case the five-clique is rigid after restoration. See [Lemma 5S](../2026-12-25-fable-team-run/agents/R3-X-connector/REPORT.md). Only the smaller-order version is used.
+* If a flat on $G-x$ has one motion and $x$ is non-pivot, the graph of moved pairs on $N(x)$ is non-bipartite by [five-label variation](../2026-12-25-codex-interface/outside/REPORT.md). This input uses interpolation and the below-order body rank formula. It does not require a second observer.
+
+For homogeneous positions $P_i=(p_i,1)$ and augmented velocities $V_i=(u_i,-p_i^t u_i)$, the diagonal equation is $P_i^tV_i=0$ and the pair rate is $P_i^tV_j+P_j^tV_i$. Affineness on a five-set means $V_i=MP_i$ there for a single matrix $M$. The quadratic $z^tMz$ vanishes at the five positions. If the moved pairs are non-bipartite its symmetric matrix has rank at least three. Otherwise the quadratic factors over the algebraic closure, and each factor's hyperplane gives a set with no moved internal pairs. In particular no three of the five can be stationary in a common frame for this motion, since the quadratic would vanish on a three-space.
+
+## 2. The local deletion lemma
+
+Let $x$ be a non-pivot low and $F$ a spatial flat containing $G-x$ with one nontrivial motion. If $v\in N(x)$ belongs to a rigid clique $X$ with at least four vertices, then
+$$
+r(F)-r(F-v)\ge6.
+$$
+
+Here is the argument, with the full differential calculations in [singles](agents/singles/REPORT.md) and the [independent reading and sign correction](agents/auditprune/SINGLES.md).
+
+Pin $X-v$ on $F-v$ and let $S$ be its pinned tangent space. Write the rank loss as $3+k$, so $\dim S=k+1$. Restoring $v$ fixed imposes $k$ independent tests $z^tV_i$ on $S$, where $z=P_v$ and $i$ runs through a choice of exterior neighbors. Interpolate $M(s)P_a=V_a(s)$ on the four anchors $a\in N(x)-v$. The line $g(z)$ in the kernel satisfies $M(g(z))z=0$. Its interpolant has symmetric rank at least three by §1. The graph left after deletion and the choice of tests can be fixed while $z$ varies generically.
+
+These lines cannot be fixed or confined to a two-space. In a fixed plane a nonzero test restricted there must have rank two as a map of $z$ to functionals, to avoid a fixed kernel. Each component of $M(s)z$ on the plane is then a constant multiple of the test by comparing at sums. This gives interpolant rank at most one. See [build2 §1](../2026-12-25-codex-three-directions/agents/build2/REPORT.md). Thus if $k\le2$, necessarily $k=2$ and the kernel lines span the three-space $S$.
+
+Use the two rows $z^tV_i,z^tV_j$. Each has rank at least two as a function of $z$. On the pinned manifold, if $P_c^t V_a=0$ for all motions and $a$ moves, then $\ker V_a\subseteq\ker V_c$. Differentiate $(p_a-p_c)\cdot dp_a=0$ on the regular local fiber. The velocity of $c$ on a tangent fixing $a$ must be perpendicular to every velocity of $a$. Apply this at nearby linearly transformed generic placements, where velocities transform by inverse transpose. Orthogonality for every nearby metric forces the former velocity to vanish.
+
+**Coprime minors.** If the two-row minors have no common factor, Cramer's rule gives
+$$
+M(s)=wV_i(s)^t+bV_j(s)^t
+$$
+with fixed independent covectors $w,b$. The four anchor velocities are in $D=\langle w,b\rangle$. At least one has rank one by the diagonal equations and absence of a stationary triple including $v$. No anchor velocity can have rank two, since then all the others annihilate its position and the preceding differentiated test applies. In particular $i,j$ are outside the four anchors.
+
+Write $c_a,d_a$ for the coordinates of $P_i,P_j$ in the anchor basis. By [singles §2](agents/singles/REPORT.md) the four rank-one anchor functionals have any three independent, both exterior velocity maps have rank three, and
+$$
+\frac{w^tP_a}{b^tP_a}=\text{constant}\cdot\frac{c_a}{d_a}.
+$$
+The calculation uses the two diagonal equations at $i,j$ as expressions of the unique relation on the four functionals. The plane $D$ is locally constant on the pinned fiber since tangents fixing two anchors preserve their two distinct lines and these tangents span $S$.
+
+Differentiate the equality of the two cross ratios. Projectively changing the chart first permits the pulled-back velocity $qq^t V_h$ at each label $h$, modulo its own position, for generic $q\in D^\perp$. The anchors are stationary and the two exterior scalars can vary independently. The latter independence follows since their dependence locus is contained in an irreducible rational curve through the four coordinate points, so cannot contain a line. See [singles §3](agents/singles/REPORT.md) for the parametrization and [the review §3](agents/auditprune/SINGLES.md) for the metric limit. With logarithmic cross-ratio derivatives $\lambda_a$ this places both lists $(\lambda_a/c_a)$ and $(\lambda_a/d_a)$ in $D$. They span it and both annihilate $P_i,P_j$ by projective invariance of the cross ratio. The differentiated test now contradicts rank three at $i$.
+
+**Common factor.** A quadratic common factor fixes the kernel. A common linear factor gives a rank-three linear map $D$ with kernel coordinates $g(z)=Dz$ projectively. Polarization yields $M(s)z=B(s\times Dz)$, as in [singles §4](agents/singles/REPORT.md). If $B$ has rank two, some anchor velocity has rank two and another rank one in the same two-space, already excluded. In rank three the common point annihilating the velocity image is fixed along the pinned manifold by differentiating the four radial equations. With that point as origin the moving anchor positions satisfy $dY_a=\lambda_a\,\omega\times Y_a$ for a common coframe $\omega$. Write $d\omega(U,V)=T(\omega(U)\times\omega(V))$ and $d\log|\lambda_a|=l_a^t\omega$. With $[l]_\times h=l\times h$, the corrected identity is
+$$
+\operatorname{im}(T-[l_a]_\times-\lambda_a I)\subseteq\langle Y_a\rangle .
+$$
+The quadratic form of $T$ is $\lambda_a$ times squared length on $Y_a^\perp$. These real planes meet pairwise in nonzero directions, so all moving coefficients are equal. At least three anchors move by the same rotation, forcing symmetric rank at most two. This last contradiction proves the lemma.
+
+In particular, if a generating graph for $F$ has at most six edges at $v$, none of them can occur in a dependence. Otherwise the rank loss on deletion would be at most five. For this implication a circuit at $v$ supplies the requisite clique by the cyclic-flat theorem on fewer than $n$ labels. The argument below uses the stronger rank inequality directly.
+
+## 3. Excluding the mixed vertices that would break the count
+
+This is the [mixed-vertex argument](agents/closecofactor/REPORT.md), with [independent check](agents/auditbudget/MIXED.md). Let $v$ be a mover of a pivot $c$ and neighbor of a non-pivot low $x$. Put $B_j=N(j)-v$ for any low being counted at $v$, $H=G-x-v$, $L=G-x+K(B_c)$ and $F=\operatorname{cl}_R L$. Write $w$ for the other mover at $c$.
+
+In the triangle frame the top velocity at $w$ is a nonzero multiple of
+$$
+a_c(z)=(p_v-p_w)\times(p_c-p_w),\qquad z=P_v .
+$$
+It is perpendicular to the mover pair and to the spoke to $c$, which is fixed. This is a homogeneous linear map of rank two with kernel $\langle P_c,P_w\rangle$. The three rates from $w$ to the triangle detect its full velocity. Thus $K(B_c)$ already gains one on $G-x$, the same as $K(N(c))$ by T3. The flat $F$ has one motion $f$ and contains the five-clique through $v$.
+
+On $H$, the gain $h$ of $K(B_c)$ is at least two. Varying $z$ gives two independent rate vectors by the displayed map, on the same graph $H$. Applying §2 gives
+$$
+6\le r(F)-r(F-v)\le r(L)-r(H+K(B_c))=d-h .
+$$
+Hence $d\ge8$. If $d=8$, then $h=2$ and $H+K(B_c)$ spans $F-v$. On the motions of $H$ every rate in $F-v$ is now a fixed linear combination of two detecting rates at $w$. The coefficients are independent of $z$. On the top motion these two rates are a common nonzero multiple of independent linear forms $\ell_1(z),\ell_2(z)$ with the kernel above.
+
+No other counted low $j$ except $x,c$ can have $N(j)$ rigid on $f$. If it is a served pivot, applying the velocity formula to its other mover gives another ratio of two independent linear forms. Equality of the ratios forces identical common kernels by coprimality. The pivot labels are different, so this is impossible by genericity, even if the other mover is the same.
+
+For a non-pivot $j$ rigidity would put $K(B_j)$ in $F-v$. After dividing out the common multiplier, the top quadratic interpolated on $B_j$ would be $\ell_1(z)q_1+\ell_2(z)q_2$ with fixed quadrics through $B_j$. It is nonzero by the forbidden triangle in $\Phi$. It vanishes at $z$ by top affineness. Coprimality in the resulting cubic identity gives $q_1=b\ell_2,\ q_2=-b\ell_1$ for some nonzero linear form $b$. At least three of the four basis labels of $B_j$ lie off the common kernel, since $c$ is a low and cannot be a neighbor of $j$. Hence $b$ vanishes at those three. Their three top rates are zero, again giving a forbidden triangle.
+
+In fact no four-subset of any such $N(j)$ is rigid on $f$. At a non-pivot low use affineness on $N(j)$ from §1. Four stationary labels after subtracting a rigid motion determine the whole interpolant. At a served pivot the rates on $f$ are a nonzero multiple of the top rates by T3. Every mover-to-anchor rate is nonzero by the displayed cross product and genericity, and every four-subset contains one.
+
+It follows by 5S on $L-j$ that all five bars at each such $j$ are independent over that deletion. Indeed the added pairs of $K(B_c)$ avoid $j$, and the alternatives of 5S would force a rigid four-set or full neighborhood after restoration. Thus none of those bars can appear in any stress on $L$.
+
+But the seven bars of $L$ at $v$ gain just six over $H+K(B_c)$. A stress using one of them must use at least four by equilibrium in three dimensions. The $m+t-2$ other counted lows contribute none. Consequently
+$$
+7-(m+t-2)\ge4,\qquad m+t\le5.
+$$
+This is the only degree-eight restriction needed below.
+
+## 4. Contradiction
+
+Let $a,p$ be the numbers of non-pivot and pivot lows. Each pivot sends $1/2$ to each mover. For each non-pivot low use the following payments.
+
+| Degree-six neighbors | Payments |
+|---|---|
+| Zero | $1/5$ to each neighbor |
+| One | $1/4$ to the other four |
+| Two | $1/4$ to the other three and $1/8$ each to two external recipients of degree at least nine |
+
+The existence of the last two recipients and exclusion of more than two degree-six neighbors are substantive earlier inputs. In the last row the degree-six vertices have the same neighbors. Choose the two recipients once per group of lows with the same five neighbors. Each recipient meets both degree-six vertices. Split each extra payment evenly across the two corresponding edges. A group of size $r$ uses $r/16$ per edge, at most $1/4$ by [TNF](../2026-12-25-fable-team-run/agents/R1-CS-affine/REPORT.md). Different groups cannot reuse one by privacy of the degree-six vertices.
+
+For the selected circuit, use [December 19 §§1–5](../2026-12-19-L-lead/REPORT.md), [its audit](../2026-12-19-P12-codex/CHECK.md) and [the new payment proof](agents/closeglobal/REPORT.md). Retain the earlier payments only from non-pivot lows, which are affine. A pivot meeting the earlier definition of affine only makes the discarded part larger.
+
+For the alternative basis, maximize first the number of non-pivot lows and then the sum of squares of their group sizes. Only the twin-exchange part of [the optimization](../2026-12-25-codex-interface/review/REPORT.md) is used. The proof of [SEVEN](SEVEN.md) excludes sharing a degree-six or degree-seven vertex between different non-pivot groups. Use [the degree-six normal form and activity count](ACTIVITY.md) followed by [the local adaptation §2](agents/auditsix/CHARGE.md). With only one active label, a space of at least three independent quadrics would vanish at eight generic points, leaving room for only two. Thus the two active labels needed by that section exist without a stress-support assumption. The integrator supplied this step after the separate readings.
+
+At every non-low the total receipt is at most $d-6$.
+
+* Degree six receives zero. Degree seven with $m>0$ has $t=0$ by §3 and $m\le2$. With $m=0$ use the old degree-seven payment bound in the selected route, or $t\le4$ by SEVEN and TNF in the alternative.
+* At degree eight extras are absent. For $m=0$ the bound is $8/4$. Otherwise $m\le3$, and §3 gives $2m+t\le m+5\le8$, also valid if $t=0$.
+* At degree nine and $m\le3$ use $(9+m)/4\le3$. For $m=4$ we must save $1/4$ against the bound $5/4$ on the five remaining edges. Any edge costing zero suffices. An extra payment from a group of size at most two also suffices, since it uses two edges at cost at most $1/8$ each.
+* In the remaining degree-nine case, after deleting all lows, every neighbor left at $v$ is a degree-six vertex used for extra payments from a group of size at least three. Each has remaining degree at most three. Yet $v$ must still imply its pair with the other mover $w$ at a served pivot, by A1.4. This is impossible. The mate has degree at least seven in $G$, so is distinct from all those neighbors. In a row expression for the pair $vw$ on the remaining graph, equilibrium at each such neighbor forces every incident coefficient to vanish since at most three generic directions are independent. This leaves no row at $v$. The same contradiction holds if no neighbors remain.
+* For $d\ge10$ use $(d+m)/4\le(2d-5)/4\le d-6$.
+
+All lows paid exactly one unit. The degree sum of $G$ now gives
+$$
+a+p\le\sum_{v\ \mathrm{nonlow}}(d(v)-6)
+=2(3n-6)-6n+a+p=a+p-12 .
+$$
+This is impossible. Under the listed inputs the least counterexample does not exist.
+
+## Review boundary
+
+The internal contradiction closes the conditional argument. It does not supply outside validation of the older rigidity lemmas. In particular the selected route imports the positive-deficit chain, while the optimized route imports the local degree-six analysis on a general basis. Both use the non-bipartite theorem, the one-motion differential argument, T3, 5S and H7. The degree-nine calculation here is the integrator's simplification. The [checked version](agents/auditsix/CHARGE.md) instead invokes the earlier [three twins](../2026-12-25-codex-case-a/SIX.md) and [four twins](../2026-12-25-codex-case-a/agents/joint/REPORT.md) exclusions. The [session record](RESULTS.md) separates these dependencies from a gap found in an earlier simultaneous-motion argument.

@@ -1,0 +1,368 @@
+Checked dependencies of Graver theorems. Axioms: [propext, Quot.sound, Classical.choice]
+'Graver.conditional_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.through_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.FirstFailure.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.motion_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.motion_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.independent_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.stress_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.neighbor_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.four_spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.One.oneExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Signed.restored_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Spokes.fiveSpokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Spatial.Frame.classificationAtPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.rank_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Minors.constant_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Cross.impossible_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Common.cross_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Spokes.BodyCounts.two_sixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Charge.no_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Bridge.five_neighbor_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Bridge.pivot_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Bridge.all_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Bridge.twin_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Stack.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Placement.exists_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Placement.kernel_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.affineNearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Cone.incident_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Cone.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Anchors.restore_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.Coprime.Pinned.graph_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Divisor.impossible_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Deletion.proposition_six_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.Bridge.pivot_full {n : ℕ} {B : Graver.Spokes.Family (Graver.Edge n)} {v : Fin n} (h : Graver.FirstFailure n)
+  (w : Graver.Witness B) (low : Graver.valence B v = 5) (pv : Graver.HasPivot B v) :
+  ∃ q k l,
+    Graver.Bridge.PivotData q k l ∧
+      q.R k l = 0 ∧
+        (∀ u ∈ Graver.velocities B,
+            u ∉ Graver.velocities (Graver.allEdges (Graver.Edge n)) →
+              ∀ (i : Graver.Bridge.Label B v),
+                i ≠ k → i ≠ l → Graver.Bridge.pairRate (↑k) (↑i) u ≠ 0 ∧ Graver.Bridge.pairRate (↑l) (↑i) u ≠ 0) ∧
+          ∃ σ,
+            σ ≠ 0 ∧
+              ∀ (x y : Fin 3 → Graver.FieldAt n),
+                (∃ u ∈ Graver.velocities (Graver.without B v),
+                    Graver.Bridge.pinnedAt u k l ∧
+                      Graver.Bridge.component u ↑k = x ∧ Graver.Bridge.component u ↑l = y) ↔
+                  x = σ • y ∧ ∑ i, (Graver.pos (↑k) i - Graver.pos (↑l) i) * y i = 0
+Graver.Bridge.all_affine {n : ℕ} {B : Graver.Spokes.Family (Graver.Edge n)} {v : Fin n} (h : Graver.FirstFailure n)
+  (w : Graver.Witness B) (low : Graver.valence B v = 5) (a : ¬Graver.HasPivot B v) (u : Graver.Velocity n)
+  (hu : u ∈ Graver.velocities (Graver.without B v)) :
+  ∃ T, ∀ (i : Graver.Bridge.Label B v), T (Graver.Generic.P ↑i) = (Graver.Bridge.augment ↑i) u
+Graver.Stack.isolated {n : ℕ} {G : Graver.Spokes.Family (Graver.Edge n)} {i v : Fin n} (h : Graver.FirstFailure n)
+  (w : Graver.Witness G) (li : Graver.valence G i = 5) (aType : ¬Graver.HasPivot G i)
+  (adj : (Graver.graphOf G).Adj i v) : 6 ≤ Graver.valence G v
+Graver.Deletion.proposition_six_one {n : ℕ} {X : Finset (Fin n)} {F B : Graver.Spokes.Family (Graver.Edge n)}
+  {v x : Fin n} (law : Graver.Deletion.Cone.CofactorFlatLaw n) (h : Graver.FirstFailure n) (basis : Graver.Witness B)
+  (low : Graver.valence B x = 5) (a : ¬Graver.HasPivot B x) (hv : v ∈ Graver.neighbors B x)
+  (sub : Graver.Spokes.incl F (Graver.oldPairs x)) (keep : Graver.Spokes.incl (Graver.without B x) F)
+  (flat : ∀ (e : Graver.Edge n), Graver.oldPairs x e → (Graver.spatial n).spans F e → F e)
+  (line : Module.finrank (Graver.FieldAt n) (Graver.Motions F (Graver.oldPairs x)) = 1) (old : X ⊆ Finset.univ.erase x)
+  (vx : v ∈ X) (big : 4 ≤ X.card) (clique : Graver.Spokes.incl (Graver.Complete.onSet X) F) :
+  (Graver.spatial n).val (Graver.without F v) + 6 ≤ (Graver.spatial n).val F
+def Graver.Deletion.Cone.CofactorFlatLaw : ℕ → Prop :=
+fun n =>
+  ∀ (F : Graver.Spokes.Family (Graver.Edge n)) (U : Finset (Fin n)),
+    U.card < n →
+      (∀ (e : Graver.Edge n),
+          Graver.Complete.onSet U e → (Graver.cofactor n).spans (Graver.Deletion.Cone.induced F U) e → F e) →
+        let T := Graver.Deletion.Cone.bodies F U;
+        Graver.Divisor.BodyGraph.OrderedCover T ∧
+          (Graver.cofactor n).val (Graver.Deletion.Cone.induced F U) +
+                ∑ b ∈ T, (Graver.Divisor.Variation.edges (Graver.Deletion.endpoints F) b).card +
+              6 * T.card =
+            Graver.size (Graver.Deletion.Cone.induced F U) + 3 * ∑ b ∈ T, b.card
+Graver.through_eleven {n : ℕ} (hn : n ≤ 11) (E : Graver.Spokes.Family (Graver.Edge n)) :
+  (Graver.spatial n).val E = (Graver.cofactor n).val E
+Graver.conditional_equality (weak : Graver.WeakOrder) (geometry : Graver.GeometricStep) : Graver.RankEquality
+def Graver.WeakOrder : Prop :=
+∀ (n : ℕ) (E : Graver.Spokes.Family (Graver.Edge n)), (Graver.spatial n).val E ≤ (Graver.cofactor n).val E
+def Graver.GeometricStep : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Best (Graver.typeCount Graver.affineLows) (Graver.twinScore Graver.affineLows) B →
+        Nonempty (Graver.Routing B)
+'Graver.Twin.twin_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Twin.gain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Comparison.weak_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Comparison.xandv_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Sharing.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Mover.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.Distribution.equality (law : ∀ (n : ℕ), Graver.Comparison.FlatFormula n) (one : Graver.Distribution.Single)
+  (many : Graver.Distribution.Many) (mix : Graver.Distribution.Mixed) (sixth : Graver.Distribution.Six) :
+  Graver.RankEquality
+def Graver.Comparison.FlatFormula : ℕ → Prop :=
+fun n =>
+  ∀ (F : Graver.Spokes.Family (Graver.Edge n)) (U : Finset (Fin n)),
+    (∀ (e : Graver.Edge n),
+        Graver.Complete.onSet U e → (Graver.cofactor n).spans (Graver.Deletion.Cone.induced F U) e → F e) →
+      let T := Graver.Deletion.Cone.bodies F U;
+      Graver.Divisor.BodyGraph.OrderedCover T ∧
+        (Graver.cofactor n).val (Graver.Deletion.Cone.induced F U) +
+              ∑ b ∈ T, (Graver.Divisor.Variation.edges (Graver.Deletion.endpoints F) b).card +
+            6 * T.card =
+          Graver.size (Graver.Deletion.Cone.induced F U) + 3 * ∑ b ∈ T, b.card
+def Graver.Distribution.Single : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Distribution.Opt B →
+        ∀ (M : Fin n → Finset (Fin n)),
+          (∀ (i : Fin n), Graver.Distribution.Selected B i (M i)) → ∀ (i v : Fin n), v ∈ M i → 7 ≤ Graver.valence B v
+def Graver.Distribution.Many : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Distribution.Opt B →
+        ∀ (M : Fin n → Finset (Fin n)),
+          (∀ (i : Fin n), Graver.Distribution.Selected B i (M i)) →
+            ∀ (v : Fin n),
+              2 ≤ (Graver.Distribution.senders M v).card →
+                (Graver.Distribution.senders M v).card + 5 ≤ Graver.valence B v
+def Graver.Distribution.Mixed : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Distribution.Opt B →
+        ∀ (M : Fin n → Finset (Fin n)),
+          (∀ (i : Fin n), Graver.Distribution.Selected B i (M i)) →
+            ∀ (v : Fin n),
+              0 < (Graver.Distribution.senders M v).card →
+                0 < (Graver.Sharing.adjacentA B v).card →
+                  8 ≤ Graver.valence B v ∧
+                    (Graver.valence B v = 8 →
+                      (Graver.Distribution.senders M v).card + (Graver.Sharing.adjacentA B v).card ≤ 5)
+def Graver.Distribution.Six : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)), Graver.Distribution.Opt B → ∃ E, Graver.Distribution.Recipients B E
+structure Graver.Distribution.Recipients {n : ℕ} (B : Graver.Spokes.Family (Graver.Edge n))
+  (E : Finset (Fin n) → Finset (Fin n)) : Prop
+number of parameters: 3
+fields:
+  Graver.Distribution.Recipients.limit : ∀ i ∈ Graver.affineLows B,
+      (Graver.Distribution.six B (Graver.neighbors B i)).card ≤ 2
+  Graver.Distribution.Recipients.pairs : ∀ i ∈ Graver.affineLows B,
+      (Graver.Distribution.six B (Graver.neighbors B i)).card = 2 →
+        (E (Graver.neighbors B i)).card = 2 ∧
+          ∀ v ∈ E (Graver.neighbors B i),
+            9 ≤ Graver.valence B v ∧ Graver.Distribution.six B (Graver.neighbors B i) ⊆ Graver.neighbors B v
+constructor:
+  Graver.Distribution.Recipients.mk {n : ℕ} {B : Graver.Spokes.Family (Graver.Edge n)}
+    {E : Finset (Fin n) → Finset (Fin n)}
+    (limit : ∀ i ∈ Graver.affineLows B, (Graver.Distribution.six B (Graver.neighbors B i)).card ≤ 2)
+    (pairs :
+      ∀ i ∈ Graver.affineLows B,
+        (Graver.Distribution.six B (Graver.neighbors B i)).card = 2 →
+          (E (Graver.neighbors B i)).card = 2 ∧
+            ∀ v ∈ E (Graver.neighbors B i),
+              9 ≤ Graver.valence B v ∧ Graver.Distribution.six B (Graver.neighbors B i) ⊆ Graver.neighbors B v) :
+    Graver.Distribution.Recipients B E
+'Graver.Several.fixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Several.pivot_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Mixed.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Mover.selected_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Star.pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Several.pins_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.from_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.Distribution.from_anchors (law : ∀ (n : ℕ), Graver.Comparison.FlatFormula n)
+  (anchor : Graver.Distribution.Anchors) (sixth : Graver.Distribution.Six) : Graver.RankEquality
+def Graver.Distribution.Anchors : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (B : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Distribution.Opt B →
+        ∀ (M : Fin n → Finset (Fin n)),
+          (∀ (i : Fin n), Graver.Distribution.Selected B i (M i)) →
+            ∀ (k : Fin n),
+              2 ≤ (Graver.Distribution.senders M k).card → Graver.Star.Input B k (Graver.Distribution.senders M k)
+def Graver.Star.Input : {n : ℕ} → Graver.Spokes.Family (Graver.Edge n) → Fin n → Finset (Fin n) → Prop :=
+fun {n} B k S =>
+  ∃ a ∈ S,
+    ∃ q l,
+      ∃ (hk : k ∈ Graver.neighbors B a),
+        ∃ x y s,
+          Graver.Bridge.PivotData q ⟨k, hk⟩ l ∧
+            x ≠ y ∧
+              ↑x ∈ Graver.Mover.anchors ⟨k, hk⟩ l ∧
+                ↑y ∈ Graver.Mover.anchors ⟨k, hk⟩ l ∧
+                  s ≠ 0 ∧
+                    (∀
+                        u ∈
+                          Graver.velocities
+                            (Graver.Spokes.meet B (Graver.Spokes.retained Graver.touches fun j => j ∈ S)),
+                        ∀ z ∈ {↑x, ↑y}, Graver.Bridge.pairRate k z u = s * Graver.Bridge.pairRate (↑l) z u) ∧
+                      ∀ (s t : Graver.FieldAt n),
+                        ∃ u ∈ Graver.velocities (Graver.without B a),
+                          Graver.Bridge.pairRate k (↑x) u = s ∧ Graver.Bridge.pairRate k (↑y) u = t
+'Graver.PairBase.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.anchor_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.from_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.FlatProof.low_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.FlatProof.formula_of_doubleV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Recipients.six_of_one_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Distribution.of_doubleV_and_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.Distribution.of_doubleV_and_stack (dv : Graver.Comparison.DoubleV)
+  (models : Graver.Distribution.ModelWithRankOne) : Graver.RankEquality
+def Graver.Comparison.DoubleV : Prop :=
+∀ {n : ℕ} {G : Graver.Spokes.Family (Graver.Edge n)} {v : Fin n} (D : Graver.Comparison.Fan G v)
+  (e f e' f' : Graver.Spokes.Pair) (a b : Graver.Spokes.Vertex),
+  (Graver.cofactor n).val (Graver.without G v) = Graver.size (Graver.without G v) →
+    Graver.Comparison.twoMore D e f →
+      Graver.Comparison.twoMore D e' f' →
+        Graver.Spokes.Vee e f a → Graver.Spokes.Vee e' f' b → a ≠ b → (Graver.cofactor n).val G = Graver.size G
+def Graver.Distribution.ModelWithRankOne : Prop :=
+∀ (n : ℕ),
+  Graver.FirstFailure n →
+    ∀ (G : Graver.Spokes.Family (Graver.Edge n)),
+      Graver.Distribution.Opt G →
+        ∀ i ∈ Graver.affineLows G,
+          ∀ v ∈ Graver.Distribution.six G (Graver.neighbors G i), Graver.Recipients.OneStack G i v
+def Graver.Recipients.OneStack : {n : ℕ} → Graver.Spokes.Family (Graver.Edge n) → Fin n → Fin n → Prop :=
+fun {n} G i v =>
+  ∃ Q M,
+    Graver.Recipients.StackHyp (Graver.Recipients.first G i v) (Graver.Recipients.second G i v) (Graver.Generic.P v) Q
+        M ∧
+      Graver.Recipients.RankOne M ∧
+        ∀ (c : { x // x ∈ Graver.Recipients.second G i v } → Graver.FieldAt n)
+          (d : (Graver.Stack.J → Graver.FieldAt n) →ₗ[Graver.FieldAt n] Graver.Recipients.DualCol n),
+          (∀ (b : { x // x ∈ Graver.Recipients.second G i v }), M b = c b • d) →
+            Graver.Recipients.CrossModel (Graver.Stack.doubleDelete G i v) (Graver.Recipients.first G i v)
+                (Graver.Recipients.second G i v) Q c d ∧
+              Graver.Recipients.InternalRates (Graver.Stack.doubleDelete G i v) (Graver.Recipients.first G i v)
+                (Graver.Recipients.second G i v) Q c d
+'Graver.Boundary.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.TraceBuild.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Recipients.six_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.equality_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.equality_of_lines (line : Graver.TraceBuild.Lines) : Graver.RankEquality
+def Graver.TraceBuild.Lines : Prop :=
+∀ {n : ℕ} {G : Graver.Spokes.Family (Graver.Edge n)} {v : Fin n} {A : Graver.CofactorFan.Extra v},
+  Graver.CofactorFan.Scene G A →
+    ∃ c ∈ Graver.neighbors G v,
+      ∃ p q,
+        (∀ u ∉ insert v (Graver.neighbors G v),
+            ∀ (z : Graver.Comparison.Crossing.V (Graver.FieldAt n)) (e : Graver.Edge n),
+              (MvPolynomial.eval₂Hom (algebraMap ℚ (Graver.FieldAt n)) (Graver.Comparison.Crossing.draw u z)) (p e) =
+                (algebraMap (Graver.Poly n) (Graver.FieldAt n)) (p e)) ∧
+          (∀ (e : Graver.Edge n), p e ≠ 0 ↔ Graver.Complete.onSet ((Graver.neighbors G v).erase c) e) ∧
+            (∀ x ∈ A.system G, q x = 0) ∧
+              ∀ (e : Graver.Edge n),
+                Graver.Complete.onSet (insert v (Graver.neighbors G v)) e →
+                  q (Graver.Zero.row true e) = (algebraMap (Graver.Poly n) (Graver.FieldAt n)) (p e)
+'Graver.BadLine.exists_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.cofactor_doubleV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.cofactor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Abstract.spatial_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Abstract.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.maximality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.graver' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Graver.Spokes.Rank (α : Type) : Type
+number of parameters: 1
+fields:
+  Graver.Spokes.Rank.val : Graver.Spokes.Family α → ℕ
+  Graver.Spokes.Rank.zero : self.val Graver.Spokes.nullSet = 0
+  Graver.Spokes.Rank.mono : ∀ {A B : Graver.Spokes.Family α}, Graver.Spokes.incl A B → self.val A ≤ self.val B
+  Graver.Spokes.Rank.unit : ∀ (A : Graver.Spokes.Family α) (e : α), self.val (Graver.Spokes.add A e) ≤ self.val A + 1
+  Graver.Spokes.Rank.submod : ∀ (A B : Graver.Spokes.Family α),
+      self.val (Graver.Spokes.join A B) + self.val (Graver.Spokes.meet A B) ≤ self.val A + self.val B
+constructor:
+  Graver.Spokes.Rank.mk {α : Type} (val : Graver.Spokes.Family α → ℕ) (zero : val Graver.Spokes.nullSet = 0)
+    (mono : ∀ {A B : Graver.Spokes.Family α}, Graver.Spokes.incl A B → val A ≤ val B)
+    (unit : ∀ (A : Graver.Spokes.Family α) (e : α), val (Graver.Spokes.add A e) ≤ val A + 1)
+    (submod :
+      ∀ (A B : Graver.Spokes.Family α), val (Graver.Spokes.join A B) + val (Graver.Spokes.meet A B) ≤ val A + val B) :
+    Graver.Spokes.Rank α
+structure Graver.Abstract.Axioms {n : ℕ} (r : Graver.Spokes.Rank (Graver.Edge n)) : Prop
+number of parameters: 2
+fields:
+  Graver.Abstract.Axioms.a1 : ∀ (F G : Graver.Spokes.Family (Graver.Edge n)),
+      (Graver.Abstract.vertices F ∩ Graver.Abstract.vertices G).card ≤ 2 →
+        Graver.Spokes.incl (r.spans (Graver.Spokes.join F G))
+          (Graver.Spokes.join (Graver.Complete.onSet (Graver.Abstract.vertices F))
+            (Graver.Complete.onSet (Graver.Abstract.vertices G)))
+  Graver.Abstract.Axioms.a2 : ∀ (F G : Graver.Spokes.Family (Graver.Edge n)),
+      r.spans F = Graver.Complete.onSet (Graver.Abstract.vertices F) →
+        r.spans G = Graver.Complete.onSet (Graver.Abstract.vertices G) →
+          3 ≤ (Graver.Abstract.vertices F ∩ Graver.Abstract.vertices G).card →
+            r.spans (Graver.Spokes.join F G) = Graver.Complete.onSet (Graver.Abstract.vertices (Graver.Spokes.join F G))
+constructor:
+  Graver.Abstract.Axioms.mk {n : ℕ} {r : Graver.Spokes.Rank (Graver.Edge n)}
+    (a1 :
+      ∀ (F G : Graver.Spokes.Family (Graver.Edge n)),
+        (Graver.Abstract.vertices F ∩ Graver.Abstract.vertices G).card ≤ 2 →
+          Graver.Spokes.incl (r.spans (Graver.Spokes.join F G))
+            (Graver.Spokes.join (Graver.Complete.onSet (Graver.Abstract.vertices F))
+              (Graver.Complete.onSet (Graver.Abstract.vertices G))))
+    (a2 :
+      ∀ (F G : Graver.Spokes.Family (Graver.Edge n)),
+        r.spans F = Graver.Complete.onSet (Graver.Abstract.vertices F) →
+          r.spans G = Graver.Complete.onSet (Graver.Abstract.vertices G) →
+            3 ≤ (Graver.Abstract.vertices F ∩ Graver.Abstract.vertices G).card →
+              r.spans (Graver.Spokes.join F G) =
+                Graver.Complete.onSet (Graver.Abstract.vertices (Graver.Spokes.join F G))) :
+    Graver.Abstract.Axioms r
+def Graver.spatial : (n : ℕ) → Graver.Spokes.Rank (Graver.Edge n) :=
+fun n => Graver.rowRank (Graver.FieldAt n) fun e => Graver.bar e (Graver.diff e)
+def Graver.cofactor : (n : ℕ) → Graver.Spokes.Rank (Graver.Edge n) :=
+fun n =>
+  Graver.rowRank (Graver.FieldAt n) fun e =>
+    Graver.bar e fun k =>
+      if k = 0 then Graver.diff e 0 ^ 2 else if k = 1 then Graver.diff e 0 * Graver.diff e 1 else Graver.diff e 1 ^ 2
+def Graver.RankEquality : Prop :=
+∀ (n : ℕ) (E : Graver.Spokes.Family (Graver.Edge n)), (Graver.spatial n).val E = (Graver.cofactor n).val E
+Graver.ranks (n : ℕ) (E : Graver.Spokes.Family (Graver.Edge n)) : (Graver.spatial n).val E = (Graver.cofactor n).val E
+Graver.maximality (n : ℕ) :
+  Graver.Abstract.Axioms (Graver.spatial n) ∧
+    ∀ (r : Graver.Spokes.Rank (Graver.Edge n)),
+      Graver.Abstract.Axioms r → ∀ (E : Graver.Spokes.Family (Graver.Edge n)), r.val E ≤ (Graver.spatial n).val E
+Graver.graver :
+  Graver.RankEquality ∧
+    ∀ (n : ℕ),
+      Graver.Abstract.Axioms (Graver.spatial n) ∧
+        ∀ (r : Graver.Spokes.Rank (Graver.Edge n)),
+          Graver.Abstract.Axioms r → ∀ (E : Graver.Spokes.Family (Graver.Edge n)), r.val E ≤ (Graver.spatial n).val E
+'Graver.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.spatial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.Planar.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.real_maximality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graver.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graver.deletion_bound {n : ℕ} {X : Finset (Fin n)} {F B : Graver.Spokes.Family (Graver.Edge n)} {v x : Fin n}
+  (h : Graver.FirstFailure n) (basis : Graver.Witness B) (low : Graver.valence B x = 5) (a : ¬Graver.HasPivot B x)
+  (hv : v ∈ Graver.neighbors B x) (sub : Graver.Spokes.incl F (Graver.oldPairs x))
+  (keep : Graver.Spokes.incl (Graver.without B x) F)
+  (flat : ∀ (e : Graver.Edge n), Graver.oldPairs x e → (Graver.spatial n).spans F e → F e)
+  (line : Module.finrank (Graver.FieldAt n) (Graver.Motions F (Graver.oldPairs x)) = 1) (old : X ⊆ Finset.univ.erase x)
+  (vx : v ∈ X) (big : 4 ≤ X.card) (clique : Graver.Spokes.incl (Graver.Complete.onSet X) F) :
+  (Graver.spatial n).val (Graver.without F v) + 6 ≤ (Graver.spatial n).val F
+Graver.spatial_formula {n : ℕ} (F : Graver.Spokes.Family (Graver.Edge n)) (U : Finset (Fin n))
+  (closed :
+    ∀ (e : Graver.Edge n),
+      Graver.Complete.onSet U e → (Graver.spatial n).spans (Graver.Deletion.Cone.induced F U) e → F e) :
+  let T := Graver.Deletion.Cone.bodies F U;
+  Graver.Divisor.BodyGraph.OrderedCover T ∧
+    (Graver.spatial n).val (Graver.Deletion.Cone.induced F U) +
+          ∑ b ∈ T, (Graver.Divisor.Variation.edges (Graver.Deletion.endpoints F) b).card +
+        6 * T.card =
+      Graver.size (Graver.Deletion.Cone.induced F U) + 3 * ∑ b ∈ T, b.card
+Graver.theorem_2_1 {n : ℕ} {x : Graver.Slot n → ℝ} {p : Fin n × Fin 2 → ℝ} (hx : AlgebraicIndependent ℚ x)
+  (hp : AlgebraicIndependent ℚ p) :
+  (∀ (E : Graver.Spokes.Family (Graver.Edge n)),
+      (Graver.rowRank ℝ (Graver.One.testRow false x)).val E = (Graver.rowRank ℝ (Graver.Planar.row p)).val E) ∧
+    Graver.Abstract.Axioms (Graver.rowRank ℝ (Graver.One.testRow false x)) ∧
+      ∀ (r : Graver.Spokes.Rank (Graver.Edge n)),
+        Graver.Abstract.Axioms r →
+          ∀ (E : Graver.Spokes.Family (Graver.Edge n)), r.val E ≤ (Graver.rowRank ℝ (Graver.One.testRow false x)).val E
+PASS Audit.lean 2350b5243582ac2caaf803c91780e4cc5d5a5eb9c271b98099253ea6ab89159d
+Replayed 6405 declarations from 315 project modules. Skipped 1480 unsafe or partial declarations.
+Kernel replay passed for both main theorems.
+PASS Replay.lean 1b13978a99044dd2b25e2467f7ad059c5d0c333269a4bf13a6371fb03b6b3d9a
+All 314 modules, both main statements, axiom audit and kernel replay passed.

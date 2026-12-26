@@ -1,0 +1,142 @@
+# Disjoint auxiliary triples with a rigid triangle
+
+Internal research note, December 8, 2026. In the setting of [Stage 11](STAGE11_PRIVATE_CIRCUIT_STRESSES.md), independent first-bar rates impose ordinary graph-rank conditions on the two auxiliary triples at every order. With one rigid auxiliary triangle, deleting the two anchors and the two movers leaves all six degrees of relative motion of the auxiliary triples. With two rigid auxiliary triangles, the original pivot deletion must allow six independent frame rotations on deleting either mover. When the second triangle changes, varying the omitted mover gives five frame motions and two independent triangle shape changes. The movers must each have degree at least eight when both triangles are rigid, and at least nine when the second triangle changes. The general independence question remains open.
+
+## 1. The two frames on a selected flex
+
+Let $E$ be the independent spatial exterior, $a,b$ the degree-five anchors in their respective supporting circuits, and $p,q$ the movers. Their remaining ordinary neighbors are disjoint triples $T_a,T_b$. Assume $T_a$ is rigid on $C_a-a$. Stage 11 gives a common nonzero rational slope $\rho$, independent of the coordinate blocks of both $a$ and $b$. On every regular local exterior length fiber it is constant. The bars $ab,pq$ are implied. We test the possibility that $h_{ap},h_{bp}$ are independent, where $h$ is the differential of half squared length.
+
+Write $m=(q-\rho p)/(1-\rho)$. Projective covariance excludes $\rho\equiv1$, so we may work on the generic open set $\rho\ne1$. Both $am$ and $bm$ have constant length on each local exterior fiber, by expanding squared distances and using the two probe lines. The three points $a,b,m$ are noncollinear, since $ab$ and $pq$ are skew. We may therefore pin this triangle for the pair argument. In the original pivot deletion $H=G-i$ we may instead pin its actual anchor triangle $a,b,c$; there $u_q=\rho u_p$ already holds, so $u_m=0$. Put
+\[
+ A=a-m,\quad B=b-m,\quad L=p-m,\quad v=u_p .
+\]
+In both gauges $u_q=\rho v$, $v\perp L$, and the independent first rates imply that $v$ fills $L^\perp$. In the two-circuit gauge the last claim follows from $h_{ap}=-A\cdot v$ and $h_{bp}=-B\cdot v$.
+
+The private frame $a+T_a$ is rigid and carries $m$ by Stage 11, Section 2. Its velocity at $x$ is $\tau A\times(x-m)$, a rotation about the line $am$. With the frame pinned, the allowed $p$-velocities of $C_a-a$ form a line $\langle d\rangle\subset L^\perp$. Its direction is defined by ordinary elimination on $C_a-a$ with $T_a$ pinned, so a normalized $d$ is independent of $a$. On exterior flexes
+\[
+                  v-\tau A\times L\ \in\ \langle d\rangle .
+\]
+Here $A\cdot d\ne0$, since the first rate at $a$ remains nonzero on some flex, and $\tau$ is not identically zero since $v$ spans a plane. These arguments also show the relative endpoint image stays one-dimensional on the exterior.
+
+Choose the exterior flex with $v=B\times L$. On this flex $h_{bp}=0$. By the one-rank clique conclusion of Stage 11, $b,T_b,p,q$ move rigidly together, even when $T_b$ changes shape on other flexes. Their rigid field fixes $b,m$ and takes $p$ to velocity $B\times L$. It is exactly $B\times(x-m)$. In this mode $(B-\tau A)\times L$ is parallel to $d$. Taking the cross product with $d$ gives
+\[
+                    \tau=\frac{B\cdot d}{A\cdot d}.                 \tag{1}
+\]
+
+## 2. Testing the graph after deleting the terminals
+
+Delete $a,b$ from $E$. Keep either, both or neither of $p,q$, with all other vertices and all surviving edges. Adjoin the ordinary three edges of each auxiliary triangle, ignoring duplicates, even if its edges were merely implied or the triangle changes shape on $E$. Call the resulting graph $D$. The selected flex from Section 1 survives each such operation. Let $g$ denote the ordinary rank gain from completing $T_a\cup T_b$ to a clique over $D$.
+
+| Movers retained in $D$ | Neither | $p$ only | $q$ only | Both |
+|---|---:|---:|---:|---:|
+| Necessary lower bound on $g$ with one rigid triangle | 6 | 5 | 5 | 2 |
+| Necessary lower bound with both triangles rigid | 6 | 6 | 6 | 3 |
+
+In particular **any coupling at all between the two triangles after all four terminals are deleted contradicts independent first-bar rates**. An edge joining the triples is sufficient. An entire linkage that imposes just one relative constraint is also sufficient. The test applies to spatial and cofactor ordinary ranks below the order of first discrepancy.
+
+To prove the table, restrict all flexes of $D$ to the two rigid triangles. Their two rigid velocity fields form a subspace of a twelve-dimensional space, containing the six-dimensional space of common rigid motions. Its dimension is $6+g$ because adding the joint clique requires the two fields to agree. Any linear functional annihilating the restricted fields is a pair of opposite wrenches, with force $F$ and moment $M$ about a fixed origin on the first triangle. On a translation $s$ and angular velocity $\omega$ the work is $F\cdot s+M\cdot\omega$. Thus the dimension of the wrench space is $6-g$. It has a rational basis in the coordinates retained by $D$, by solving the rigidity equations. In particular its basis vectors do not use either anchor, or any mover deleted for the test.
+
+For each basis wrench put $n=M-m\times F$. The selected flex and (1) give
+\[
+          (B\cdot d)(A\cdot n)=(B\cdot n)(A\cdot d).
+\]
+Everything except $A$ is independent of the coordinate block $a$. Vary $a$ to conclude $(B\cdot d)n=(B\cdot n)d$. If $n\ne0$, then $B\cdot n$ is nonzero generically because $m,n$ are independent of $b$. Hence every $n$ is parallel to the same $d$, allowing zero. In particular
+\[
+                 (M-p\times F)\cdot(p-q)=0,                       \tag{2}
+\]
+since $m$ lies on $pq$ and $d\perp(p-q)$. With both movers retained the shifted moment has rank at most one and its kernel has dimension at most three, proving $g\ge2$.
+
+With only $p$ retained, vary $q$ in (2) to obtain $M=p\times F$. Two independent such wrenches would give independent forces $F_1,F_2$ defined independently of $q$. Their shifted moments $(p-m)\times F_i$ are parallel, so $(p-q)\cdot(F_1\times F_2)=0$ for generic $q$, an impossibility. The one-$q$ case is symmetric. With neither mover retained, $M=p\times F$ holds for every generic $p$ with fixed $F,M$. Hence both vanish. This proves the first row.
+
+## 3. Deleting one mover in the original pivot
+
+Here $H=G-i$ has the actual pinned anchor triangle $a,b,c$ and exactly two nontrivial flexes, as in [Stage 9, Section 1](STAGE9_PIVOT_ANCHORS_AND_CIRCUITS.md). The rigid private frame $a+T_a$ intersects the original triangle just in $a$. The other pinned anchors are excluded from $T_a$ by the independence of each of their first rates from $h_{ap}$.
+
+Over $H$ the rank gain from completing the union of those two frames is one. **After deleting either mover and adjoining the internal cliques of the two frames, this gain must be exactly three.** Thus either surviving relative-rotation constraint after a mover deletion rules out this pair at any order.
+
+Indeed, after pinning the original triangle, all possible relative fields of $a+T_a$ are rotations about $a$. Suppose the restricted angular velocities in the mover-deleted graph have a nonzero annihilator vector $k$. Its coordinates use only the retained variables. The full $H$ motion from Section 1 then gives $(a-m)\cdot k=0$, since $\tau$ is nonzero on some flex. Fix all coordinates other than the deleted mover and $a$. As the deleted mover varies, the possible $m$ have affine span of dimension at least two: from the retained mover, the rays through $m$ cover an open set of directions. That span is independent of $a$. A generic $a$ and this span together affinely span space, forcing $k=0$. The three unrestricted relative rotations give the claimed rank gain. This reasoning varies placements only in a rational identity on the generic open set.
+
+There is a related test after deleting $a$ as well as one mover. Adjoin $K_{T_a}$ and $bc$ to this graph. Completing $T_a\cup\{b,c\}$ must gain five ranks, the full relative motion of a segment and a rigid triangle. To see this, the virtual work of any transmitted wrench on the $a$-frame gives $(a-m)\cdot(M-m\times F)=0$. The wrench now omits $a$, so $M=m\times F$. If $q$ was deleted, (2) gives $M=p\times F$. Then $F$ must be parallel to $p-q$ for arbitrary generic $q$, and $F=M=0$. The other deletion has the same proof.
+
+## 4. When both auxiliary triangles are rigid
+
+In the two-rigid case the angular rates of the two frames about $am$ and $bm$ are generically independent. This needs a finite-motion argument. At a single placement linear algebra permits proportional angular rates even when the first-bar rates are independent.
+
+Work on a regular real local fiber, pin $a,b,m$, and translate $m$ to the origin. In $H$ this fiber has two degrees of freedom. For the general pair restrict to a two-dimensional smooth slice on which $p$ has rank two, which exists since the independent first rates detect its two directions. The two private frames rotate about the fixed nonparallel axes $A,B$ through angles $\theta,\phi$. The point $p$ stays on a sphere about $m$. Each frame-pinned endpoint map has rank one locally by Section 1. Each angle has nonzero differential on the slice, since a stationary frame would restrict the differential of $p$ to a line.
+
+Suppose for contradiction that the angular differentials are generically proportional. Then locally $\phi=f(\theta)$ with $f'\ne0$. Take the base orientations to be the identity and write $R_A,R_B$ for the respective rotations. Along $\ker d\theta$ the endpoint moves even in the $a$-frame, since $p$ has rank two. We may therefore take local coordinates $(\theta,s)$ in which $R_A(\theta)^{-1}p=C(s)$, a regular curve on the sphere. The endpoint in the $b$-frame is
+\[
+                R_B(f(\theta))^{-1}R_A(\theta)C(s).
+\]
+At $\theta=0$ its image is the same curve. The $b$-frame endpoint map has constant rank one, so every sufficiently small relative rotation shown here maps a common open arc into that curve. Differentiating at zero gives $k\times C(s)$ tangent to $C$ at each point, with $k=\widehat A-f'(0)\widehat B\ne0$ for unit axis vectors. Therefore $k\cdot C(s)$ is constant: away from the two axis points its derivative vanishes by tangency, and continuity covers the rest. The endpoint arc lies on a circle perpendicular to $k$.
+
+Each relative rotation preserves the plane of this circle and hence, by continuity, its oriented normal $k$. Thus $R_A(\theta)k=R_B(f(\theta))k$. This vector has fixed norm and fixed dot products with both nonparallel axes. There are at most two such vectors, so it is constant. The variation of both angles would require $k$ parallel to both axes, a contradiction. This excludes a rational identity of dependent angular rates at generic placements.
+
+In Section 2, every wrench must now annihilate the two angular fields separately, since both frames are rigid throughout $E$. Thus $A\cdot n=B\cdot n=0$. Varying $a$ gives $n=0$ for the anchor-deleted graph. With one mover omitted as well, the same argument after (2) forces $F=M=0$. With both movers present only forces through $m$ survive, a space of dimension at most three. This proves the second row of the table.
+
+For the original $H$, delete either mover and adjoin the three internal cliques of $abc$, $a+T_a$ and $b+T_b$. With $abc$ pinned, **all six angular velocities of the two private frames are independent freedoms** in this mover-deleted graph. Otherwise take a nonzero dual pair $(k_a,k_b)$ over the field of retained coordinates. On generic full-$H$ flexes the angular rates are independent, forcing $(a-m)\cdot k_a=(b-m)\cdot k_b=0$ separately. Varying the deleted mover gives $k_a=k_b=0$ by the affine-span argument in Section 3.
+
+If the deleted mover has degree $k$ in $H$, then $H$ minus that mover has $k-1$ flexes modulo rigid motions by independence and the edge count of $H$. The six freedoms just proved force $k\ge7$. Restoring the original low pivot $i$ adds one incident bar to each mover, so
+\[
+                         \deg_G(p),\deg_G(q)\ \ge 8 .
+\]
+In a first discrepancy, the excess of the high degrees above six is $l-12$ by the degree sum, where $l$ counts degree-five vertices. These two movers therefore require $l\ge16$. The high graph $B$ implies the original anchor triangle and the disjoint mover bar, giving $e(B)\ge4$. With $e(B)=3n-6-5l$ this yields $n\ge30$. In a pure-pivot discrepancy the previously established $e(B)\ge22$ improves this to $n\ge36$. These are lower bounds for a graph exhibiting this two-rigid configuration, not for every discrepancy.
+
+## 5. When the second triangle changes shape
+
+Suppose $T_b$ changes shape on $C_b-b$. Its three internal bar rates do not all vanish. Stage 11 gives one neighbor-clique rate dimension and $h_{bp}$ stays nonzero on $H$, so $T_b$ changes on some $H$-flex as well. The same result identifies $m$ as the intersection of the line $pq$ with the plane of $T_b$.
+
+First, the coefficient $\tau$ in (1) is generically nonzero on the selected mode $h_{bp}=0$. Otherwise the angle of the $a$-frame is constant on each local level of $\ell_{bp}$ on the full two-dimensional $H$ fiber. Here $p$ ranges over an open patch of a sphere centered at fixed $m$, and the levels are latitude arcs about the axis $bm$. In the $a$-frame $p$ has rank one. To compare the arcs, use a local chart $(t,s)$ with $t=\ell_{bp}$ and $s$ one component of the $a$-frame position of $p$ that varies along the level. Such a component exists because $p$ is moving and the $a$-frame is stationary along that level. The rank-one map then depends only on $s$. One common open arc must therefore be a rotated latitude arc for every nearby $t$. Its radius would have to equal the radii of all these latitudes, which vary on every open interval. This proves the claim.
+
+Delete either mover, keep all the other coordinates fixed, and adjoin the internal cliques of $abc$, $a+T_a$ and $b+T_b$. The selected mode satisfies these bars. Write $w$ for the retained mover and $z$ for the deleted one. As $z$ varies, the intersection point $m$ ranges over an open subset of the fixed plane of $T_b$, since $w$ is outside that plane. The angular velocities induced on the two rigid private frames are the pairs $(\tau(a-m),b-m)$.
+
+The scalar $\tau$ cannot be constant in the omitted coordinate $z$ as a generic identity. Indeed
+\[
+       \frac1{\tau}=\frac{(a-m)\cdot d}{(b-m)\cdot d}.
+\]
+The quantities $d,m,b$ are independent of $a$. If this expression omitted $z$, its three linear coefficients in the independently variable $a$ would also omit $z$. Hence $d/((b-m)\cdot d)$ would be a nonzero vector independent of $z$ and perpendicular to the generic direction $z-w$. This is impossible.
+
+Put $u=b-m$. There is an invertible linear transformation $J$ with $a-m=Ju$ throughout the plane of $T_b$. Indeed $Ju=u+(a-b)f(u)$ where the linear functional $f$ equals one on the affine plane of $u$; the same construction with the roles exchanged gives the inverse. Generic $a,b$ are outside the plane of $T_b$. The directions of $u$ fill an open subset of the projective plane. Every linear relation on the angular pairs must consequently have the form $\tau\,l(u)+k(u)=0$ for linear forms $l,k$. A nonzero relation needs both forms and they must be nonproportional because $\tau$ varies. Two nonzero relations would give $l_1 k_2=l_2 k_1$ on that open projective plane. Unique factorization of the linear forms makes the two relations proportional. This argument also covers dependence of $\tau$ on the position of $z$ along its line with $w$: any nonzero relation would already determine $\tau$ from $[u]$.
+
+The mover-deleted graph therefore realizes at least five independent angular velocity pairs with both private frames rigid. In the unaugmented mover-deleted graph one further motion changes a length of $T_b$, by restriction of the $H$-flex from the start of this section. All six motions fix $abc$, so they are independent modulo rigid motions. Again $\deg_H(z)-1\ge6$. Thus the two degree-eight inequalities and the lower bounds $n\ge30$, or $n\ge36$ in the pure-pivot case, apply to **every disjoint-triple pair considered here**, including the case with exactly one rigid auxiliary triangle.
+
+The shape change yields a second dimension after the omitted mover varies. Write $T_b=\{x_1,x_2,x_3\}$, and let $\lambda_i$ be the barycentric coordinates of $m$ in this triangle. In the changing case the affine dependence $\mu$ on $T_b,p,q$ generates the column space of the common gradient $\Gamma$, as in Stage 11, Section 3. Its two mover coefficients satisfy $\mu_p+\rho\mu_q=0$, and its three triangle coefficients are proportional to $\lambda_i$. The latter follows by inserting $q-\rho p=(1-\rho)m$ in the affine dependence. In the original pinned gauge the mover contributions to both $\sum\mu_j u_j$ and $\sum\mu_j x_j\cdot u_j$ vanish because $u_q=\rho u_p$ and $(q-p)\cdot u_p=0$. Stage 10's homogeneous identity therefore gives $\sum_i\lambda_i u_i=\sum_i\lambda_i x_i\cdot u_i=0$. Expanding the three half-length rates now gives
+\[
+           \lambda_1\lambda_2 h_{12}
+          +\lambda_1\lambda_3 h_{13}
+          +\lambda_2\lambda_3 h_{23}=0 .
+\]
+For each generic placement of the omitted mover the triangle has a nonzero shape-rate line. If all those lines lay in a common one-dimensional space for fixed retained coordinates, its nonzero generator $(g_{12},g_{13},g_{23})$ would satisfy the same identity for every generic $\lambda$. As $m$ ranges over the triangle plane, these barycentrics are projectively dense. The three distinct quadratic monomials are linearly independent, a contradiction. Thus the mover-deleted graph has shape-rate image of dimension at least two, in addition to the five independent shape-zero motions. This proves
+\[
+        \deg_G(p),\deg_G(q)\ge9,\qquad l\ge18,\qquad
+        n\ge34\quad\text{and, for pure pivots, }n\ge40
+\]
+when the second triangle changes. The same quadratic identity implies that a changing triple has at most one of its three internal bars implied over $H$.
+
+The degree tests also hold after optimizing the choice of basis. For $z=p$ or $q$, take the ordinary edge closure of $H$ and retain **every** implied edge avoiding $z$, giving a graph $J_z$ on the surviving vertices. All the flexes used in Sections 4 and 5 still restrict to $J_z$ as $z$ varies, since each retained edge is implied generically. Consequently $J_z$ has at least six nontrivial flexes in the two-rigid case and at least seven in the changing case. Since $r(H)=3n-11$ and the complete-graph rank after deleting $i,z$ is $3n-12$, this gives $r(H)-r(J_z)\ge7$ or $\ge8$, respectively. These are lower bounds on the number of bars at $z$ in every basis of the ordinary closure of $H$. A high vertex degree in one particular presentation does not suffice to pass the test.
+
+## 6. When the private circuits already occur on the high vertices
+
+If both supporting circuits occur over the high graph $B$, each mover must already have degree at least six in $B$, increasing to seven when $T_b$ changes. Here “over $B$” means the private edges belong to $B$ and the two probes are adjoined to it. This distinction matters when a mover is incident to many degree-five vertices.
+
+To see the bound, observe the velocities on $Y=\{a,b,c\}\cup T_a\cup T_b$ modulo rigid motions. Over $B$ pin $abm$, using the two circuit ratios, the straightness on their private fibers and the implied bars $ab,pq$. If $u_p=0$ then $q$ is also fixed. Both private neighbor cliques have zero rates on this kernel and the fixed triangles $apq,bpq$ determine their rigid motions. All velocities on $a,b,T_a,T_b$ thus factor through the two components of $u_p$. The ordinary anchor triangle $abc$ is rigid over $B$, so $c$ adds at most one further velocity direction with $ab$ pinned. The projected motion dimension on $Y$ is at most three. On $B-z$, the motions obtained from $H-z$ when $z$ is a mover have dimension at least six on $Y$ in the two-rigid case, and seven in the changing case. They pin the actual triangle $abc$, so quotienting by rigid motions preserves these dimensions. Restoring $z$ with $k$ incident bars puts at most $\max(0,k-3)$ constraints on the other velocities by eliminating the three new velocity variables. Thus $k\ge6$ or $k\ge7$, respectively.
+
+In particular let $t$ be the number of distinct low pivots possessing such a high-supported pair in a first discrepancy. Let $M$ consist of their distinct movers, and let $M_{\rm ch}$ consist of movers occurring in at least one qualifying case with a changing triangle. The low-to-high moving incidences contribute at least $2t$ to the degree sum on $M$. Every vertex of $M$ already has six high neighbors, and each member of $M_{\rm ch}$ has at least seven. Hence
+\[
+                    2t+|M_{\rm ch}|\ \le\ l-12 .
+\]
+If $M_1$ is the set of movers appearing at exactly one qualifying pivot, the stronger bound is $2t+|M_1|+|M_{\rm ch}|\le l-12$. Indeed a vertex with $j$ qualifying incidences contributes at least $\max(j,2)$ to the high-degree excess, plus one more in the changing case, by combining its high-graph degree with the full-graph bounds. This excludes an arbitrary-order family in which too many low pivots have these high-supported pairs. The existing reductions do not guarantee that enough pivots qualify. Apply the same terminal projection to $D=E_a\cup E_b\cup K_{\{a,b,c\}}$. The rigid-triangle calculation on $C_a-a$ already implies $pq$, since the two pinned velocities there are proportional and perpendicular to $p-q$. Every full-$H$ flex satisfies the added anchor bars, and its restriction after deleting a mover still satisfies the surviving ones. Hence each mover has degree at least six in $D$ in the two-rigid case, or seven when $T_b$ changes. In the changing case $C_b-b\subseteq E_a$ by the affine-stress descent of Stage 11, Section 3. Every ordinary edge of $E_b$ at a mover belongs to $C_b-b$, and the anchor triangle adds no mover incidence. Each mover therefore has at least seven incident edges in $E_a$, and hence **degree at least eight inside the single rigid-triangle circuit $C_a$ itself**. Additional edges elsewhere in the graph cannot satisfy this private-circuit requirement.
+
+## 7. The common graph after both anchors are removed
+
+Fable proposed tracking the squared lengths that can determine the virtual point, independently of the frame-count argument. There is an additional ordinary graph test here. Define $D_j=C_j-j$ and $F_0=D_a\cap D_b$. Then **$F_0$ alone must imply the mover bar $pq$**, even though it contains neither anchor. Further, $\rho$ is algebraic over the field generated by the ordinary squared lengths of $F_0$.
+
+Indeed the clique on $N_j$ has rank one over $D_j$ by Stage 11. If $pq$ gained rank over $D_j$, every flex of $H$ would fix that clique rigidly, since $pq$ is already implied on $H$. The three ordinary spokes would fix $j$ to the same clique, contradicting the nonzero first rate. Hence the $pq$ row is in each of the spans of $D_a,D_b$. Both are subsets of the same independent exterior, so the intersection of their row spaces is exactly the row space of their common edges. If $pq$ is absent from that common graph, its fundamental circuit over the exterior has all its other edges there.
+
+For the field statement, $\rho$ omits the position of anchor $j$. Every flex of $D_j$ extends to $E_j$ by solving the three independent ordinary spoke equations for the velocity of $j$. The differential of $\rho$ thus vanishes on all $D_j$-flexes by Stage 10. Its row lies in both edge spans and hence in the span of $d\ell(F_0)$. The characteristic-zero differential criterion for algebraic dependence gives the claim. In fact the entire homogeneous gradient identity of Stage 10 descends in the same way: the rows of its gradient at $a,b$ vanish by anchor independence, so the extension of a flex changes none of the tested pairings. In particular the fresh-vertex rank test of Stage 10, Section 2 always fits the first-discrepancy vertex budget for $F_0$, which omits $i,a,b$. This forces a common ordinary support for the ratio and the mover bar. It does not require a rigid frame on the common graph.
+
+## 8. What the frame arguments leave open
+
+There is a finite local mechanism satisfying the frame and probe conditions with independent first-bar rates. At the origin $m$ pin $a=e_1$, $b=e_2$, take $p=(x,y,z)$ near $e_3$ on the unit sphere and $q=2p$. Rotate one auxiliary frame about the first coordinate axis and the other about the second. Choose their angles so that in their respective frames the coordinates of $p$ are $(x,0,\sqrt{1-x^2})$ and $(0,y,\sqrt{1-y^2})$. Each frame-pinned endpoint therefore moves on a curve and $q=2p$ holds in both frames. For every observation point $z_0$ fixed in either frame, $\ell_{z_0q}-2\ell_{z_0p}=1-|z_0|^2/2$ is constant. At $p=e_3$ the first probe derivatives are $-dx$ and $-dy$. The [exact replay](../../graver/check_disjoint_triangles.py) uses eleven rational placements from this mechanism and checks changes in all nine intertriangle lengths. Run **python -B -m graver.check_disjoint_triangles** in the project directory. The virtual joint in this mechanism is prescribed. A realization by two private circuits at generic placements is still required for a counterexample.
+
+The unresolved step is to prove that the actual circuits and cofactor independence force a surviving relative constraint in one of these deletion graphs, or to construct an exterior satisfying the required ranks and both circuit identities. The rank tests concern the four distinguished vertices and apply at arbitrary size. The all-affine load issue and higher-degree circuit anchors remain open separately. The project-wide bounds remain 24 for all graphs and 29 for pure pivots, conditional on the earlier research notes. Sol 6.2 high checked the rank and finite-motion arguments and the local example. This is internal research pending external mathematical review.

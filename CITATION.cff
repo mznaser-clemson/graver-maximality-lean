@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this proof, please cite the paper."
+title: "An Alternative Discharging Proof of Graver's Maximality Conjecture in Dimension Three"
+authors:
+  - family-names: Naser
+    given-names: M.Z.
+    affiliation: Clemson University
+repository-code: "https://github.com/mznaser-clemson/graver-maximality-lean"
+license: Apache-2.0
+date-released: 2026-12-26

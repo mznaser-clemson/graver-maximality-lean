@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,top=.90in,bottom=.88in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Graver's maximality conjecture in dimension three}]{hyperref}
+\pagestyle{myheadings}\markright{\small\itshape Spatial rigidity and quadratic cofactors}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\per}{^{\perp}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\del}{\setminus}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\widowpenalty=8000\clubpenalty=8000
+\allowdisplaybreaks[2]\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\emergencystretch=1.6em
+\linespread{0.986}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Proving Graver's maximality conjecture\\[3pt] in dimension three\par}
+\medskip{\small Anonymous manuscript for review}
+\end{center}
+\begin{abstract}
+Generic spatial rigidity and the quadratic cofactor matroid assign ranks to the same sets of vertex pairs. The known weak order bounds the spatial rank from above. Jackson and Tanigawa have announced a proof of Graver's conjecture using spherical frameworks. We prove equality by considering a cofactor basis of least order with a spatial flex. In this basis, deleting a degree-five vertex leaves two motions modulo rigid motions. If the neighbors contain an implied triangle, the two remaining neighbors move with proportional velocities in its frame. Otherwise the augmented velocities of all five neighbors depend linearly on their homogeneous positions. In the first case, varying the centers of several stars bounds how often a moving neighbor can occur. In the second, a decomposition of stresses permits independent projective variation at five labels. We use this variation to bound the rank lost on deleting a shared neighbor. These bounds allow the vertices of degree above six to account for all vertices of degree five, contradicting the degree sum. The equality gives Graver's maximality conjecture in dimension three and transfers the cofactor rank formula to spatial rigidity.
+\end{abstract}
+\noindent{\small\textit{Keywords}\quad rigidity matroids, infinitesimal rigidity, cofactor matrices, stresses}
+
+\section{Introduction}
+The rank of a spatial rigidity matrix counts the independent first-order length constraints that a graph imposes on points in three-space. Graver's axioms for abstract rigidity retain two geometric rules for combining sets of constraints \cite{graver}. His maximality question asks whether the generic rigidity matroid is the greatest matroid allowed by these rules.
+
+The question concerns more than the edge count. Maxwell's count \cite{maxwell} gives a necessary bound on every subframework. In the plane these bounds characterize generic independence by the work of Pollaczek-Geiringer \cite{pg} and Laman \cite{laman}. Every set of \(s\ge2\) vertices may carry at most \(2s-3\) bars. In space, two rigid tetrahedra sharing an edge can rotate about their common line. This hinge explains why a spatial rank formula must account for how rigid pieces meet.
+
+The closure of a set consists of the elements whose addition leaves its rank unchanged. We call a set equal to its closure a flat. Write \(K(U)\) for the pairs of a finite set \(U\), and \(V(E)\) for the labels incident with an edge set \(E\). In dimension three the first rule places the closure of \(E_1\cup E_2\) inside \(K(V(E_1))\cup K(V(E_2))\) when the vertex sets meet in at most two labels. The second rule puts the complete graph on their union in the closure when they meet in at least three labels and each \(E_j\) already spans its complete graph. For spatial bars the first rule follows by moving one side rigidly while fixing the intersection. The second follows because a rigid motion is determined on a noncollinear triangle. The weak order compares matroids by inclusion of their independent sets. Thus a unique maximal element is greatest, as the ground set is finite. For the matroid formulation see Graver, Servatius and Servatius \cite{gss}. Nguyen's characterization \cite{nguyen} relates the axioms to the complete rank and the circuits on five vertices. Prescribing circuits in this way gives a more general weak order problem \cite{weak}.
+
+Whiteley \cite{whiteley} placed bar frameworks and cofactor matrices from spline theory in a common matroidal setting. Clinch, Jackson and Tanigawa identified the greatest abstract 3-rigidity matroid as the generic quadratic cofactor matroid \cite[Theorem 1.2]{one}. They also obtained a rank formula for its flats \cite[Theorem 6.3]{two}. These results reduce Graver's question to a comparison of two concrete matrices.
+
+Jackson and Tanigawa state the same maximality theorem in a recent preprint \cite[Theorem 1.1]{jt26}. Working on the sphere, they exclude two spaces of motions on five labels and deduce that X-replacement and double V-replacement preserve independence \cite[Theorems 4.4 and 2.7]{jt26}. Both arguments study the neighbors of a degree-five vertex. Here we work in Euclidean coordinates and bound how often each local configuration can occur in a single cofactor basis. These bounds give a contradiction by the degree sum. We do not use the maximality theorem or the replacement results of \cite{jt26}.
+
+We ask whether a set of independent cofactor rows can support a spatial stress.
+
+\subsection{Main ideas of the proof}\label{ideas}
+Suppose that such a stress exists. At the smallest possible order \(n\), we extend its supporting edges to a cofactor basis \(G\). The basis has \(3n-6\) edges and minimum degree five. If \(L\) counts its vertices of degree five, the degree sum gives
+\[
+ \sum_{v:\,\deg_G v>6}(\deg_G v-6)=L-12 .
+\]
+We try to distribute one unit from each of these \(L\) vertices among vertices of degree above six, allowing a vertex of degree \(D\) to receive at most \(D-6\) units. The identity makes such a distribution impossible. The central question is why the geometry of \(G\) would nevertheless permit it.
+
+\paragraph{What survives deletion.}
+Deleting a degree-five vertex exposes two independent motions modulo rigid motions. Restoring its five bars gives two compatibility tests, yet the spatial flex makes the tests dependent. The difficulty is to compare these tests at different centers. Deleting several centers enlarges the space of motions and could destroy the rigid triangles used to compare velocities. We show by basis exchange that any pair of remaining labels whose distance was fixed to first order stays fixed (\lem{deletions}). This allows us to vary the deleted positions independently while keeping the triangles available as rigid frames.
+
+\paragraph{How several neighborhoods can share a moving vertex.}
+If three neighbors form an implied triangle, fixing it makes the other two velocities proportional (\lem{classification}). We call the center a pivot. We show that varying another pivot with the same moving neighbor cannot change the ratio. Two different ratios would allow independent transverse velocities at the two movers, contradicting a differential identity for their fixed distance. Two rate identities then survive simultaneous deletion at one pivot in the family (\lem{anchors}). If too few bars remained at the shared vertex, two points at fixed distance would trace independently parametrized curves in three-space. Mixed differentiation makes their tangent spans orthogonal, forcing a line segment on a sphere. Thus at least five independent bars must remain at the shared vertex. At degree \(D\) this leaves at most \(D-5\) edges to those pivots (Proposition~\ref{many}). Even a single pivot needs movers of degree at least seven (\lem{onepivot}). We can now assign half a unit to each mover.
+
+\paragraph{Why affine neighborhoods cannot concentrate at small degrees.}
+Without an implied triangle, the five augmented velocities depend linearly on the homogeneous positions. We group these centers by their neighborhoods and choose a basis favoring larger groups. If the five neighbors of a center in one group retained two independent rates after deleting a center of another group of equal or smaller size, we could replace the deleted center by a copy of the first and improve our choice. Thus the five neighbors retain exactly one independent rate (\lem{twins}). To convert that comparison into a degree bound, we split stresses over rigid cliques. The split lets us vary the five positions independently while transporting the relevant rates. Fixing all mutual distances on those five labels leaves one motion of the enlarged graph modulo rigid motions. When the groups share a neighbor, the quadratic encoding this motion on the neighborhood of the deleted center has rank at least three (\lem{nonbip}). Deleting the shared neighbor from the enlarged closure then lowers its rank by at least six (Proposition~\ref{deletioncost}). Comparing this loss with the gain of at least two exposed by deleting the neighbor first gives \(D\ge8\). The same threshold applies to a vertex adjacent to just one affine center if it moves at a pivot (Proposition~\ref{mix}).
+
+\paragraph{Where the last quarter goes.}
+Each degree-six neighbor has zero capacity. When an affine center has two such neighbors, its other three neighbors can each take a quarter. Proposition~\ref{recipients} shows that the two degree-six vertices have identical neighborhoods and supplies two vertices of degree at least nine outside the original five. Each takes an eighth, completing the unit. Section~\ref{last} checks that the distributions fit together at all degrees. They would require capacity \(L\) where the degree sum allows \(L-12\).
+
+\section{The two ranks and the first discrepancy}\label{sec:first}
+For a finite label set \(V\), take algebraically independent coordinates \(p_a\in\R^3\). Let \(R\) be the row matroid on \(K(V)\) of the linear forms
+\[
+ r_{ab}(u)=(p_a-p_b)\tr(u_a-u_b).
+\]
+For \(C\), take generic planar points \((x_a,y_a)\). Put opposite blocks \((x^2,xy,y^2)\) and \(-(x^2,xy,y^2)\) at the ends of a pair with coordinate difference \((x,y)\), with zeros elsewhere. The row matroid is \(C=C^1_2\). We write \(r_M(E)\) for matroid rank, \(r(E)=r_R(E)\), and call \(r_M(E+F)-r_M(E)\) the gain of \(F\) over \(E\). Here \(+\) denotes union. Deleting labels removes their incident edges.
+
+\begin{theorem}\label{main}
+For any finite \(V\) and \(E\subseteq K(V)\), \(r_R(E)=r_C(E)\). Consequently \(R\) is the greatest abstract 3-rigidity matroid on \(K(V)\).
+\end{theorem}
+
+\subsection{Extension at five neighbors}
+Both matrices have complete rank \(3|V|-6\) for \(|V|\ge3\). Indeed, a triangle followed by additions of three spokes at fresh vertices gives the lower bound. The new blocks are independent by genericity in space and by a Vandermonde determinant in the plane. The six infinitesimal Euclidean motions give the spatial upper bound. In the plane use the three constant fields and
+\[
+ (y,-x,0),\qquad(0,-y,x),\qquad(y^2,-2xy,x^2).
+\]
+Substitution verifies the equations, and evaluation at \((0,0),(1,0),(0,1)\) verifies independence. In both matroids \(K_5\) is a circuit, as deletion of one edge leaves a tetrahedron and three fresh spokes.
+
+The extension method builds larger independent frameworks by replacing old bars with spokes at a new vertex \cite{tay}. We use the following cofactor extension results \cite[Lemma 3.1 and Theorem 3.3]{one}. Given an independent graph \(B\), four fresh spokes preserve independence if one pair of their ends augments \(B\) independently. Five fresh spokes do so if two disjoint pairs of ends augment \(B\) independently, or if there are two choices of two adjacent pairs, each choice independent over \(B\), with distinct common endpoints. The latter hypothesis concerns the choices separately. Their union need not be independent or touch all five ends. We write \(kU=\{ka:a\in U\}\) for the spokes from \(k\) to \(U\).
+
+\begin{lemma}[Five spokes]\label{five}
+Let \(U\) have five labels, \(k\) be new, and \(g\) be the gain of \(K(U)\) over an old graph \(E\) in \(C\). The gain of \(kU\) is
+\[
+ \begin{cases}
+ 3 & g=0,\\
+ 4 & g=1\text{ or }g>0\text{ and four labels of }U\text{ form a clique in }\cl_C E,\\
+ 5 & \text{otherwise}.
+ \end{cases}
+\]
+For \(g\le1\), \(E+kU\) spans \(K(U)\).
+\end{lemma}
+\begin{proof}
+Replace \(E\) by a basis of its rows. The old row span persists on adjoining zero columns for \(k\). Three spokes are independent. Completing the neighbors first costs \(g\), after which three spokes span the rest by the circuit rule. Four ends forming a closed clique likewise bound the total gain by four. For \(g>0\) a pair outside closure gives four independent spokes by extension.
+
+Suppose \(g\ge2\) and each four-set contains a pair outside closure. Choose two independent pairs over the basis. Disjoint pairs suffice. If they meet at \(a\), choose a pair outside closure avoiding \(a\) and augment it to a second independent choice of two pairs. These are disjoint or meet away from \(a\), giving the required extension in either case. For \(g\le1\) the gain attains the completion bound \(g+3\).
+\end{proof}
+
+The weak inequality \(r_R\le r_C\) follows by induction. For at most four labels \(C\) is free. In a spatially independent graph there is a vertex of degree at most five by the complete rank. Delete it. At degree at most three, restore it directly. At degree four, a neighbor pair augments the deletion independently, as otherwise the four spokes would cost three. At degree five the completion bound gives two independent neighbor pairs, and each four-set has a pair outside closure. Induction transfers all these independent augmentations to \(C\), where the extensions just proved apply.
+
+\subsection{One flex and one stress}
+Suppose equality fails first on \(n\) labels. Extend a cofactor independent, spatially dependent set to a \(C\)-basis \(G\) at this order. We call such a basis a witness. Deleting any nonempty vertex set leaves an independent graph in both matroids. In particular \lem{five} applies spatially whenever the order \emph{after} restoration is less than \(n\).
+
+We take motions to be velocity assignments that annihilate all bar rates, modulo infinitesimal Euclidean motions. On \(h\ge3\) labels their dimension is \(3h-6-r(E)\). The gain of added pairs is the rank of their rates restricted to this space, by rank-nullity. We say that the graph implies a pair if its rate vanishes on the motion space, equivalently if the pair belongs to the spatial closure. We call a linear dependence of the rows a stress. Its coefficients \(\tau_{ab}\) satisfy equilibrium \(\sum_b\tau_{ab}(p_a-p_b)=0\) at each \(a\). Write \(N(i)\) for the neighbors of \(i\) in \(G\), put \(\Phi=\cl_R G\), and call a degree-five vertex a low vertex, or a low.
+
+\begin{lemma}\label{deletions}
+The minimum degree of \(G\) is five. Its motion and stress spaces are lines. At a low \(i\), the graph \(G-i\) has two motions, \(K(N(i))\) gains two, and four neighbors never form an implied clique. For any set \(S\) of lows,
+\begin{equation}\label{delete}
+ \cl_R(G-S)=\Phi-S .
+\end{equation}
+If \(S\ne\varnothing\) is independent as a vertex set, \(G-S\) has \(2|S|\) motions.
+\end{lemma}
+\begin{proof}
+Any four spokes are independent over the vertex deletion in \(R\). Indeed, the four ends cannot form a closed cofactor clique by the circuit rule. Choose a pair augmenting the deletion, also independent spatially by minimality. Place the center strictly between the ends of that pair. Equilibrium forces zero coefficients on the other two spokes by affine independence of the four ends. Any stress would descend to the graph with the chosen pair. Independence at this specialization suffices. Up to three spokes are independent directly.
+
+Dependence now requires minimum degree at least five. Since \(|G|=3n-6\) (counting edges), the number \(L\) of lows satisfies
+\begin{equation}\label{target}
+ L=12+\sum_{v:\,d_v>6}(d_v-6),\qquad d_v=\deg_G v .
+\end{equation}
+Deleting \(i\) leaves \(3n-11\) independent bars. Restoring it gains four spatially, giving both line assertions. The cofactor completion bound gives neighbor gain at least two, which transfers to the deletion and exhausts its two motions.
+
+For nonempty \(S\), take \(e\in\Phi-S\) outside \(G\). Exchanging \(e\) for any other edge of its cofactor fundamental circuit gives another witness inside \(\Phi\). Exchanging an edge incident with \(S\) would leave degree four. Thus the circuit lies in \((G-S)+e\), and smaller-order agreement gives \eqn{delete}. For independent \(S\) the deletion removes \(5|S|\) bars. The dimension follows by subtraction. The stress on \(G\) uses all five spokes at each low, since four are independent over the deletion.
+\end{proof}
+
+Our aim is to assign one unit to each low while charging at most \(d_v-6\) to each vertex of higher degree. Equation \eqn{target} will then yield a contradiction.
+
+\subsection{Coordinates and regularity}
+Put \(P_a=(p_a,1)\), \(V_a=(u_a,-p_a\tr u_a)\) as columns. Thus \(P_a\tr V_a=0\), and
+\[
+ s_{ab}=P_a\tr V_b+P_b\tr V_a=-r_{ab}.
+\]
+Rigid fields are precisely \(V_a=DP_a\) with \(D\) skew, by the block form of \(D\). On a basis of four columns, the diagonal conditions and vanishing pair rates say exactly that the interpolating matrix is skew. Three pinned noncollinear points remove the rigid motions when their triangle is implied.
+
+We use genericity also in differential arguments. The relevant tools are the determinantal description of stresses \cite{stress} and the regular-level-set description of the space of realizations \cite{ar}. Matrices for motion spaces, projections and changes of frame admit rational bases on open sets defined by nonzero minors. Polynomial identities at generic coordinates persist after clearing denominators. Near a generic framework the squared-length map has constant maximal rank. Its local fiber is therefore smooth with tangent space the velocities, and implied lengths are constant there by the same rank test. Pinning an implied triangle takes a smooth local section of the Euclidean action. These observations justify differentiating the identities below on pinned fibers. Counts of motions always mean dimensions. For later use, if \(e=p_a-p_b\) and the one-form \(e\tr\dd p_a\) vanishes on a fiber, its exterior derivative on tangents \(s,t\) gives
+\[
+ u_a(s)\tr u_b(t)-u_a(t)\tr u_b(s)=0 .
+\]
+Indeed differentiating componentwise leaves \(\sum_j \dd p_{a,j}\wedge\dd p_{b,j}\).
+
+
+\section{Two kinds of five-point neighborhoods}\label{types}
+Fix a low \(i\), put \(U=N(i)\), and let \(\delta\) span the dependence of the five columns \(P_a\), \(a\in U\). All its entries are nonzero. We call \(i\) a \emph{pivot} if \(U\) contains a triangle of \(\Phi\). We call the other lows \emph{type A}. The designation refers to the affine representation below.
+
+Cruickshank \cite[Theorem 15]{cruick} obtained an affine or fixed-scalar alternative for two-dimensional motion spaces in the study of Henneberg extensions. We give the calculation for our rank hypotheses and identify the implied triangle, the plane of mover velocities and the six rates needed in \sect{movers}.
+
+\begin{lemma}\label{classification}
+For a type A low, each motion of \(G-i\) satisfies \(V_a=MP_a\) on \(U\) for a matrix \(M\). For a pivot, pin the implied triangle \(T\) of \emph{anchors} and call the other two labels \(k,l\) the \emph{movers}. The motions of \(G-i\) have
+\begin{equation}\label{pivot}
+ (u_k,u_l)=(\sigma y,y),\qquad y\perp p_k-p_l ,
+\end{equation}
+with a fixed nonzero scalar \(\sigma\) and the whole plane of \(y\)'s attained. On a nontrivial motion of \(G\) all six mover-to-anchor rates are nonzero.
+\end{lemma}
+\begin{proof}
+On the two-space of motions of \(G-i\), form the covectors
+\[
+ Q(z)=\sum_{a<b}z_a z_b r_{ab},\qquad
+ L_a=\sum_{b\ne a}\delta_b r_{ab},\qquad L(z)=\sum_a z_aL_a .
+\]
+For \(\sum z_aP_a=P_i\), the matrix of the five equations at \(i\) has three columns and left kernel spanned by \(z,\delta\). Summing the bar rates with weights \(z_a\) gives \(Q(z)\) by expansion. Replacing \(z\) by \(z+t\delta\) gives the other test \(L(z)\) as the coefficient of \(t\), with \(Q(\delta)=0\). Restoration imposes one condition. Hence \(Q\wedge L=0\) identically by freedom of the representation, genericity of \(p_i\), and homogeneity.
+
+If \(L=0\), then \(L_a=-P_a\tr\sum_b\delta_b V_b=0\) gives the asserted interpolation. Rank one of \(L\) would confine the coefficients of \(Q\) to one line, contrary to neighbor gain two. At rank two, the independent linear entries of \(L\) are coprime, whence \(Q=\lambda L\) for a linear form \(\lambda\). Write \(D\) for its nonempty support and \(T=U\del D\). Square coefficients give \(L_a=0\) on \(D\). Comparing mixed coefficients shows that both parts are implied cliques and \(r_{ab}=\lambda_a L_b\) for \(a\in D,b\in T\). The relation \(\sum_{b\in T}\delta_bL_b=0\) gives \(|T|\ge3\). By \lem{deletions}, \(|T|=3\).
+
+Pin \(T\) and write \(D=\{k,l\}\). Summing the rates from \(k\) with weights \(\delta_b\) gives zero. Since
+\(\sum_{b\in T}\delta_b(p_k-p_b)=\delta_l(p_l-p_k)\),
+both velocities are normal to \(p_k-p_l\). The projections of \(u_k/\lambda_k\) and \(u_l/\lambda_l\) onto the three independent directions \(p_k-p_b\) agree. Their equality gives \eqn{pivot}. In the affine case with an implied triangle, pinning it gives \(\delta_kV_k+\delta_lV_l=0\), with the last coordinate giving the same perpendicularity. In both cases neighbor gain two gives surjectivity.
+
+On \(G\) the anchors fix \(i\). The surviving nonzero \(y\) is normal to the plane of \(i,k,l\), as the two mover bars impose the same test. Genericity now gives the six nonzero rates and uniqueness of the triangle.
+\end{proof}
+
+We will use a consequence at smaller orders. On a graph with at most \(n-2\) vertices an implied triangle and two other vertices cannot have precisely the image \eqn{pivot} in the triangle frame, even if the projection has a kernel. Indeed, the cross rates span two dimensions and each four-set has a moving pair. The fresh star would gain five by \lem{five}, whereas fixing its center by the triangle leaves one test.
+
+\subsection{Affine neighborhoods}
+For a motion interpolated by \(M\), the quadratic \(q(z)=z\tr Mz\) vanishes on the neighborhood columns. Its polarization gives the rates \(s_{ab}\). We identify the rank of a scalar quadratic with that of its symmetric matrix. For a row of polynomials its coefficient span is the span of its coefficient covectors.
+
+\begin{lemma}\label{isolated}
+All neighbors of a type A low have degree at least six.
+\end{lemma}
+\begin{proof}
+Suppose \(i\) has such a neighbor \(v\). Set \(A=N(i)\del\{v\}\), \(B=N(v)\del\{i\}\), \(F=G-i-v\). The nine deleted edges leave three motions. On this space interpolate \(M_wP_a=V_a(w)\) on \(A\), and set
+\begin{equation}\label{stack}
+ q(z)w=z\tr M_w z,\qquad D_b(z)w=z\tr(V_b(w)+M_w\tr P_b)\quad(b\in B).
+\end{equation}
+At \(z=P_v\) the stacked rows have rank one. Their kernel consists precisely of motions extending to \(G-i\), as interpolation forces \(V_v=M_w z\) and the displayed tests suffice. The coefficient span of \(q\) has dimension at least three. The two extending motions give independent quadrics by neighbor gain two, both vanishing at \(P_v\), and evaluation at the generic new column imposes one condition on the full space of quadrics.
+
+Any nonzero \(D_b\) is pointwise parallel to \(q\), hence has at least two independent linear entries. Coprimality gives \(q=\ell D_b\) for a linear \(\ell\). Then \(D_b\) has coefficient span of dimension at least three and vanishes at at most one of the four basis columns. Thus \(\ell\) vanishes at three of them, giving an implied triangle by polarization. Such a triangle is excluded at a type A low.
+
+Consequently all \(D_b\) vanish. The quadrics vanish on \(A\cup B\) and are singular on the overlap, since \(M_wP_b=-M_w\tr P_b\) there. Projecting away its \(t=|A\cap B|\) columns leaves \(4-t\) variables with \(8-2t\) generic evaluations. The dimension is at most
+\(\max\{0,(4-t)(5-t)/2-8+2t\}\le2\), a contradiction. Generic evaluations have maximal rank by testing coordinate vectors and their pair sums.
+\end{proof}
+
+Group type A lows with equal neighborhoods into \emph{twin groups}. Choose a witness maximizing first the number of type A lows and then the sum of squares of their group sizes. Keep this choice throughout.
+
+\begin{lemma}\label{twins}
+For distinct type A lows \(i,j\), all motions of \(G-j\) interpolate on \(N(i)\). If the groups differ and the group of \(i\) is at least as large, then \(K(N(i))\) gains one over \(G-j\). Each group has size at most four.
+\end{lemma}
+\begin{proof}
+Write \(\Lambda_i=\sum_{a\in N(i)}\delta_a^i V_a\) using the dependence on \(N(i)\). It vanishes exactly for interpolation and ignores rigid motions. The sum of the \(s_{ia}\) with weights \(\delta_a^i\) is \(P_i\tr\Lambda_i\). It vanishes on the deletion with arbitrary velocity at \(i\). Thus it resolves over the deletion rows, giving the unique stress up to scale. Indeed the spoke coefficients are nonzero and in equilibrium at the center since \(\sum_a\delta_a^iP_a=0\).
+
+On \(G-i-j\) the stress makes \(P_i\tr\Lambda_i\) and \(P_j\tr\Lambda_j\) proportional. Both are nonzero because either star alone restores independently. By \lem{isolated} both centers vary independently of the defect maps and motion space. Fix one and vary the other through four independent homogeneous columns, then reverse the roles. All components of both maps lie on one common row line. Restoring either center kills both maps.
+
+Suppose the gain in the second assertion is two. Replace \(j\) by a fresh twin \(i'\) of \(i\). The new graph is a cofactor basis by \lem{five} and the absence of an implied triangle on \(N(i)\). For motions of \(G-j\) interpolated there by \(M\), the choice \(V_{i'}=-M\tr P_{i'}\) satisfies the spokes and leaves the scalar test \(P_{i'}\tr MP_{i'}=0\). At least one motion survives, giving another witness. By \eqn{delete} its closure off \(i'\) agrees with \(\Phi-j\). All surviving type A lows retain their degrees and neighborhoods, and \(i'\) is type A. Unless the first objective rises, the second increases by \(2(t_i-t_j+1)>0\), where \(t_i,t_j\) are the group sizes. The gain is thus one, as a nontrivial motion of \(G\) restricts nontrivially to \(G-i\), where the rates on \(N(i)\) detect both motions.
+
+After deleting \(t\) twins their \(2t\) motions inject into the rates on the common five-set. Indeed, a motion rigid there would extend uniquely across the twins and be trivial by the preceding observation. Thus \(2t\le9\).
+\end{proof}
+
+
+\section{How often can a vertex move at a pivot?}\label{movers}
+We first bound the degree required by one pivot. We then prove a stronger bound when several pivots use the same mover. The first argument varies a mover, whereas the second varies the deleted centers.
+
+\subsection{One pivot}
+\begin{lemma}\label{onepivot}
+In \eqn{pivot}, let \(W=\Phi-i\) and \(d=r(W)-r(W-k)\). Then \(d\ge6\), and \(d_k\ge7\).
+\end{lemma}
+\begin{proof}
+Pin the triangle in \(W-k\), write \(x=p_k,\ l_0=p_l,\ X=x-l_0\). There are \(d-1\) motions by the rank count. Projection to \(y=u_l\) is onto \(\R^3\), as the planes \(X\per\) occur for varying \(x\). Thus \(d\ge4\). Suppose \(d\le5\) and coordinatize these motions by \((t,y)\), with scalar \(t\) for \(d=5\) and the \(t\)-term omitted for \(d=4\).
+
+\smallskip\noindent\emph{Dependence of the ratio on the position.}
+We call \(l\) the mate of \(k\) at this pivot. The ratio \(\sigma(x)\) is rational by taking a nonzero component in a rational motion basis. For fixed generic retained positions it is polynomial. Otherwise choose a generic complex point of an irreducible denominator divisor away from the numerator. Approach it through regular points. By compactness of the complex Grassmannian a subsequence of the motion planes in \((t,y,u_k)\) has a limiting plane. The bar equations persist, and clearing the denominator of \(u_k=\sigma y\) gives \(y=0\) there. At least four neighbors of \(k\) in \(W\) are affinely independent, hence the rows \((x-p_v)\tr\) have rank three even at this complex point. The plane would inject into the at most one-dimensional \(t\)-space.
+
+For a generic invertible homogeneous transformation \(D\), put
+\[
+ P'_a=DP_a/w_a,\qquad V'_a=D^{-\mathsf T}V_a/w_a ,
+\]
+where \(w_a\) is the last coordinate of \(DP_a\). The transformation preserves diagonal, pinning and bar equations. The augmented velocities in \eqn{pivot} are proportional, giving \(\sigma'(x')=\sigma(x)w_l/w_k\). Write \(D^{-1}P'_k=(h,s)\), so \(x=h/s,\ w_k=1/s\). Polynomiality in the new coordinates forces \(s\sigma(h/s)\) to be polynomial. For degree greater than one the highest homogeneous term in \(h\) would give a pole on \(s=0\) for generic \(D\). Consequently
+\begin{equation}\label{ratio}
+ \sigma(x)=\beta-\psi\tr X,\qquad
+ F_y(p)=\sigma(p)y+\psi((p-l_0)\tr y)
+\end{equation}
+defines a rigid field \(F_y\), since its linear part is skew. The coefficients vary smoothly by rational interpolation. On extending motions \(X\tr y=0\) and \(u_k=F_y(x)\). At a neighbor \(v\ne l\) of \(k\) in \(W\), put
+\[
+ \delta_v=u_v-F_y(p_v)=t a_v+\Delta_v y.
+\]
+Such neighbors lie outside the triangle by \lem{classification}. For each \(y\perp X\) there is an extension satisfying \((x-p_v)\tr\delta_v=0\) at all these neighbors.
+
+\smallskip\noindent\emph{An impossible neighbor.}
+We claim that \(\delta_v\equiv0\) on \(W-k\) precludes \(\sigma_v=\sigma(p_v)=0\). On the pinned fiber of \(W-k\) use \(l_0\) and, if needed, one fiber coordinate as parameters by surjectivity. With \(e=p_v-l_0\) we have
+\[
+ \dd p_v=\sigma_v\,\dd l_0+\psi(e\tr\dd l_0).
+\]
+Thus \(p_v\) depends on \(l_0\) alone. Differentiating its Jacobian in the extra coordinate yields a scalar matrix plus a matrix of rank at most one equal to zero. Both vanish, making \(\sigma_v,\psi\), and hence \(\beta\), functions of \(l_0\) alone.
+
+On the two-dimensional pinned fiber of \(W\), \(\dd x=\sigma\,\dd l_0\). Exterior differentiation gives \(\dd\sigma=0\) there because the components of \(\dd l_0\) span two directions. Differentiating \eqn{ratio} and varying \(x\) gives, for \(y\perp X\),
+\[
+ y\tr\big[\nabla\beta+(1-\beta)\psi+
+       (\psi\psi\tr-(D\psi)\tr)X\big]=0.
+\]
+Any affine map parallel to \(X\) for all \(X\) is a scalar multiple of \(X\), as follows by testing lines through zero and their sums. Hence
+\(\nabla\beta=(\beta-1)\psi,\ D\psi=\psi\psi\tr-\kappa I\).
+If \(\sigma_v=0\), differentiate \(\beta=\psi\tr e\) with \(De=\psi e\tr-I\). Substitution gives
+\((\beta-1)\psi=(\beta-1)\psi+(|\psi|^2-\kappa)e\).
+Equality of mixed partials of \(Dp_v=\psi e\tr\) gives
+\(\kappa(\delta_{ab}e_c-\delta_{ac}e_b)=0\)
+after the products of \(\psi\) cancel, with Kronecker deltas. In detail, \(\partial_b(\psi_a e_c)=(\psi_a\psi_b-\kappa\delta_{ab})e_c+\psi_a(\psi_c e_b-\delta_{cb})\), and we interchange \(b,c\). Thus \(\kappa=0\), then \(\psi=0\) over the reals, and \(\sigma\equiv0\), a contradiction.
+
+\smallskip\noindent\emph{Forcing that neighbor.}
+Call \(v\ne l\) fixed in this calculation if \(a_v=0\). Then \(\Delta_v\tr(x-p_v)\) is parallel to \(X\) identically, hence zero by evaluation at \(p_v\ne l_0\) and the affine-map observation. Thus \(\delta_v\equiv0\). When \(\beta\ne1\), adding \(vl\) to \(W-k\) imposes \((p_v-l_0)\tr y=0\), its rate being \((\beta-1)(p_v-l_0)\tr y\). For \(\sigma_v\ne0\) this gives the forbidden smaller-order image \eqn{pivot} at \(v,l\). Consequently a fixed neighbor is impossible if \(\beta\ne1\).
+
+For \(d=4\) all nonmate neighbors are fixed. If \(\beta=1\), the whole star depends just on \(\eta=u_k-F_y(x)\), since \(F_y(l_0)=y\), contradicting gain four. For \(d=5\) there is at least one \(a_u\ne0\), as otherwise the star factors through \(\eta,X\tr y\). Set \(b_u(x)=a_u\tr(x-p_u)\) at these remaining neighbors.
+
+If two of the \(b_u\)'s are nonproportional, each has a nonproportional partner. Eliminate \(t\) between the two bar equations. The resulting row on \(y\) is parallel to \(X\), a polynomial identity after taking the cross product. Restrict to \(b_u=0\) and cancel the partner. Thus \(\Delta_u\tr h\) is parallel to \(h+p_u-l_0\) for \(h\perp a_u\). Separating linear and quadratic terms in \(h\) makes it parallel to both \(h\) and \(p_u-l_0\), hence zero throughout that plane. Write \(\Delta_u=a_u g_u\tr\). The extending value \(t=-g_u\tr y\) for all \(y\perp X\) gives the same \(g_u\) at all these neighbors by variation of \(X\). All nonmate neighbors now move by \(F_y\) on \(W\). Their clique survives in \(W-k\), bounding the star gain by \(3+1\).
+
+Otherwise write \(a_u=c_u\nu\). The exceptional neighbors lie on one plane \(\nu\tr(p-p_{u_1})=0\), hence number at most three. At least four nonmate neighbors exist, giving a fixed one and forcing \(\beta=1\). Cancellation of \(t\) gives
+\[
+ (x-p_u)\tr\delta_u/c_u-(x-p_{u_1})\tr\delta_{u_1}/c_{u_1}
+       =\kappa_u X\tr y ,
+\]
+as the row on \(y\) is affine in \(x\) and parallel to \(X\). Some \(\kappa_u\ne0\), else the star factors through \(\eta\) and one scalar. Choose such \(u\) and a fixed \(v\) off the plane by generic noncoplanarity. Adding \(vu,vu_1\) to \(W-k\) imposes the two residual tests at \(x=p_v\), since \(F_y\) is rigid. Their difference gives \((p_v-l_0)\tr y=0\), and one determines \(t\) uniquely. Again \(\sigma_v\ne0\) gives the forbidden image, proving the contradiction. Finally \(G-i\) generates \(W\), hence \(d\le d_k-1\).
+\end{proof}
+
+
+\subsection{Several pivots}
+Let \(S\) consist of \(m\ge2\) pivots with mover \(k\). Two of them cannot be adjacent. By \lem{onepivot} neither could be a mover of the other, and an anchor joined to \(k\) would contradict \lem{classification}. Thus \(Z_S\), the motion space of \(G-S\), has dimension \(2m\). The anchor triangle \(T_a\) and mover pair \(kl_a\) at \(a\in S\) survive in the closure by \eqn{delete}. We take velocities at this site in the frame of \(T_a\) and write \(\pi_a\) for the map to the two mover velocities. Restrictions from smaller deletions are injective, as any three spokes determine the omitted velocity.
+
+Figure~\ref{fig:pivot} illustrates the two rate identities that survive simultaneous deletion.
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.85\linewidth]{pivot.pdf}
+\caption{The center \(i\) is pinned by its three bars to the triangle. After deletion, the four solid segments at right denote tested pairs. At both \(x\) and \(y\) the rate to \(k\) is the same multiple of the rate to \(l\). Crossings carry no vertices.}\label{fig:pivot}
+\end{figure}
+
+\begin{lemma}\label{anchors}
+For some \(a\in S\) and distinct \(x,y\in T_a\), on all of \(Z_S\) we have
+\begin{equation}\label{anchorid}
+ r_{kz}=\sigma_a r_{l_a z}\qquad(z=x,y),
+\end{equation}
+where \(\sigma_a\) is the ratio on \(G-a\).
+\end{lemma}
+\begin{proof}
+First take \(S=\{a,b\}\). For the argument up to the symmetry step, \(b\) may be any low nonadjacent to \(a\). By \eqn{delete} the triangle at \(a\) remains rigid. As \(p_b=q\) varies, the planes \(E_b(q)\) of motions extending to \(b\) map bijectively under \(\pi_a\) to the planes \eqn{pivot}. Different ratios would give \(\im\pi_a=e\per\times e\per\), \(e=p_k-p_{l_a}\), because their sum already has dimension four. Two fixed generic choices witnessing this would persist nearby. On the pinned fiber of \(G-a-b\) the form \(e\tr\dd p_k\) would then vanish identically. Its exterior derivative on preimages of \((u,0),(0,u)\) is \(|u|^2\) for \(0\ne u\perp e\), a contradiction. Thus \(\sigma_a\) is independent of \(p_b\). Pairwise application gives independence from all the other centers in a larger family.
+
+The planes \(E_b(q)\) vary. Otherwise any motion in the common plane would extend to all generic \(q\). On any four neighbors the barycentric test \(Q\) of \lem{classification}, now with unique barycentric coordinates, would vanish identically. Hence all pairs of \(N(b)\) would be implied on \(G-a\), and on \(G-a-b\) by \eqn{delete}. Restoration would gain three instead of five.
+
+Their span \(P\) has dimension at least three. On the entire preimage of the common pivot plane, restoring \(a\) imposes the single condition \((p_a-p_k)\tr y=0\). Since restoration leaves dimension two, the preimage equals \(P\), of dimension three, and \(\ker\pi_a\) is a line. The planes restoring \(a\) lie in \(P\) by the same dimension count for any generic \(p_a\). Indeed the single test cuts a plane in \(P\), already the full dimension of the restoring space. In particular, on \(G-b\) the rates on \(N(a)\) have dimension one, also when \(b\) is type A. Returning to two pivots, symmetry shows that the planes restoring \(a\) span \(P\). The lines \(\ker\pi_a,\ker\pi_b\) differ because the second extends to \(b\), where \(\pi_a\) is injective.
+
+If \(r_{kx},r_{l_ax}\) are independent for \(x\in T_a\), their joint kernel is a plane inside \(P\), since the prescribed difference vanishes on \(P\). It contains \(\ker\pi_b\). Otherwise adding these two pairs on \(n-2\) vertices would give the full forbidden pivot image at \(b\). Each nonzero vector of \(\ker\pi_b\) thus fixes both pairs at any such anchor. Its nonzero \(y\) at \(a\) cannot be perpendicular to the rod and two distinct anchor directions by genericity. At least two anchors therefore have proportional rates, with ratio determined on \(E_b(q)\).
+
+For induction take \(m\ge3\), fix \(b\in S\), and in its frame put
+\[
+ \phi_q=(q-p_k)\tr u_k,\qquad \psi_q=(q-p_{l_b})\tr u_{l_b},
+ \qquad D(q)=\ang{\phi_q,\psi_q}\subset Z_S^* .
+\]
+These independent tests restore \(b\) by the dimension count. Put \(I=\bigcap_q D(q)\) over generic positions. If \(I=0\), induction gives two identities on the joint kernel for each \(q\). Finitely many choices of the member and anchors suffice, hence one choice works on a Zariski dense set. The differences in \eqn{anchorid} are independent of \(q\) by the two-center argument. Membership in \(D(q)\) extends by minors to all generic \(q\), giving membership in \(I\).
+
+If \(0\ne A\in I\), restrict to the fixed two-space from \(G-b\). There \(D(q)\) restricts to the varying line generated by \((q-p_k)\tr y\). Thus \(A\) kills this space. The unique line in \(D(q)\) doing so is generated by \(\omega(q)=\phi_q-\sigma_b\psi_q\). Hence \(\omega(q)\in\ang A\) even at special \(q\) by affine linearity. On the four-space from \(G-b-b'\), \(b'\in S\del\{b\}\), the restoring tests are independent, so \(A\) restricts nontrivially. At the two anchors supplied there for \(b\), \(\omega(p_z)\) restricts to zero. Being multiples of \(A\), these rows vanish throughout \(Z_S\), proving \eqn{anchorid}.
+\end{proof}
+
+\begin{prop}\label{many}
+If \(k\) moves at \(m\ge2\) pivots, then \(m\le d_k-5\).
+\end{prop}
+\begin{proof}
+Use \lem{anchors}, put \(l=l_a,\ H=\cl_R(G-S),\ B=H-k\), and let \(\rho=r(H)-r(B)\le d_k-m\). The rates \(r_{lx},r_{ly}\) are independent even on \(G-a\) by \eqn{pivot} and genericity of \(k,l,x,y\). In particular \(kx,ky\notin H\). If \(\rho\le2\), the star of \(k\) in \(H\) includes \(kl\) and has at most two bars by independence of three fresh spokes. Moving \(k\) alone can change \(kx\) contrary to \eqn{anchorid}.
+
+For \(\rho=3,4\) choose a basis \(kL\) of the star over \(B\) containing \(kl\). For \(z=x,y\) put \(B_z=\cl_R(B+lz)\). The pair \(lz\) gains one over both \(B,H\). Thus \(kL\) stays independent over \(B_z\) and implies \(kz\) there by \eqn{anchorid}. If \(\rho=3\), the four-point barycentric test shows that \(L\cup\{z\}\) is a clique in \(B_z\), as three bars allow arbitrary old motions to extend. Set \(A_z=L\).
+
+For \(\rho=4\), the five bars into \(L\cup\{z\}\) gain four. Any implied four-clique in \(B_z\) there contains \(z\), as \(kL\) gains four. Take \(A_z\) to be the other three labels. In the absence of such a clique, \lem{five} applies at order \(n-m\) and gives clique gain at most one. Then \(H+lz\) implies the entire clique and we take \(A_z=L\).
+
+In all cases choose distinct \(b,b'\in A_x\cap A_y\). Rates inside \(A_z\cup\{z\}\) on \(Z_S\) lie in \(\ang{r_{lz}}\). The two lines differ, hence \(bb'\) is implied. The triangle \(k,b,b'\) is therefore rigid on \(G-a\).
+
+Pin it on the two-dimensional fiber of \(G-a\). The three rates from \(z\) to the pins recover its velocity by generic noncoplanarity. They are proportional, and \(r_{kx},r_{ky}\) are independent. The two position maps have rank one separately and two jointly. These ranks persist by adjoining the corresponding pair rows. Use one scalar component of each position as coordinates \(s,t\) with independent differentials. Rank one makes the positions locally \(X(s),Y(t)\). The implied length \(xy\) is constant, so mixed differentiation yields \(X'(s)\tr Y'(t)=0\) on a product neighborhood. The two nonzero tangent spans are orthogonal in three-space. One has dimension one, forcing a line interval on a sphere centered at a fixed point of the other curve. This contradiction proves \(\rho\ge5\).
+\end{proof}
+
+\section{Varying five points on a smaller flat}\label{bodies}
+For type A lows we need to control a flat obtained by adding constraints to \(G-x\) until a single motion remains. We first show that this motion gives a quadratic of rank at least three. Jackson and Jord\'an \cite{dress} studied the extent to which covers by rigid pieces determine spatial rank. Here we need a formula only below the first discrepancy, where the cofactor formula applies.
+
+Let \(E\) be a spatial flat on fewer than \(n\) labels. It is a cofactor flat by minimality. Call its maximal cliques of size at least five \emph{bodies}. By \cite[Theorem 6.3]{two}, two bodies meet in at most two labels, and they admit an order in which each meets the union of earlier bodies in at most four labels. With \(E_0\) the uncovered edges and \(m_e\) the number of bodies containing \(e\), the formula is
+\begin{equation}\label{bodyrank}
+ r(E)=|E_0|+\sum_X(3|X|-6)-\sum_{e:m_e>0}(m_e-1).
+\end{equation}
+The stress space splits as the direct sum of the clique stress spaces extended by zero. Indeed, the last nonzero term in a vanishing sum would be supported on at most four labels, which are independent. Equality of dimensions follows by subtracting \eqn{bodyrank} from \(|E|\). In particular uncovered edges are coloops, that is, they occur in every basis.
+
+\begin{lemma}\label{incident}
+For any \(s\ge2\) bodies through \(v\), let \(p\) count the sum of excess multiplicities \(m_e-1\) on covered edges within this family alone. Then \(2p\le3s-4\). For the full family through \(v\), including \(s=0,1\), if \(u\) incident edges are uncovered, then
+\[
+ r(E)-r(E-v)=3s-p+u .
+\]
+\end{lemma}
+\begin{proof}
+All repeated edges in the selected family contain \(v\). Let \(U\) be the clique union on \(h\) labels. Extend any stress of \(U\) by zero and split it in \(E\). Any body outside \(v\) has at most two labels adjacent to \(v\) in \(E\), since three would attach \(v\) rigidly, contradicting maximality in a flat. Eliminate the terms outside \(v\) in reverse inherited order. By cancellation or support in \(U\), the current term is supported on earlier outside bodies or edges in bodies through \(v\). The former use at most four labels of the current body. The latter supply at most one edge there. The resulting edges are independent, even if we add one edge with a fresh endpoint to a full tetrahedron. Thus this term vanishes. Any omitted body through \(v\) now has its term supported on a star, also independent.
+
+It follows by stress dimensions that
+\(r(U)=3(h-1+p)-3s-p\), as the sum of body sizes is \(h-1+p+s\). Rigidity would merge the bodies in \(E\), hence \(r(U)\le3h-7\), yielding the inequality. For deletion, \(E-v\) is a flat on the remaining labels. Its bodies are the surviving cliques of size at least five, by maximality and the two-label intersection bound. We may retain a truncated four-set in the count. Its rank six less the already covered edges counts exactly its newly covered edges. Subtraction in \eqn{bodyrank} now gives the formula.
+\end{proof}
+
+\begin{lemma}\label{variation}
+Let \(\mathcal L\) consist of scalar lists on the labels of \(E\) that restrict on each body to evaluations of a linear form on the \(P_a\). Restriction of \(\mathcal L\) to a five-set \(N\) is onto unless one body contains \(N\).
+\end{lemma}
+\begin{proof}
+Failure of surjectivity gives a nonzero dependence supported on \(N\) that is a sum of dependences on individual bodies, by taking annihilators of the intersected conditions. Its support is all five by genericity. Begin with the bodies contributing nonzero terms.
+
+To justify the rank formula for a union, enlarge this family whenever its union has a stress outside the sum of the selected clique stresses. Extend that stress by zero, split in \(E\), and adjoin all missing bodies with nonzero terms. Nonzero coefficients on each new body lie on shared edges of the enlarged family by support or cancellation. At least five labels on it are shared, as four labels cannot support a stress. The finite process ends with the rank formula for the union by stress dimensions.
+
+Let \(b\) be the final number of bodies, \(d_v'\) the multiplicity of a label and \(p_v\) the incident excess in this family. Each original dependence uses at least five labels, and its private contributing labels belong to \(N\). Thus \(5b\le5+\sum_{d_v'\ge2}d_v'\). Comparing the union rank to the complete rank and counting each repeated edge at both ends gives
+\[
+ 6(b-1)\ \ge\ \sum_{d_v'\ge2}\big(3(d_v'-1)-p_v/2\big)
+ \ \ge\ \tfrac54\sum_{d_v'\ge2}d_v'\ \ge\ \tfrac{25}4(b-1).
+\]
+Indeed \lem{incident} gives \(3(d_v'-1)-p_v/2\ge9d_v'/4-2\ge5d_v'/4\). Hence \(b=1\) and \(N\) lies in that body.
+\end{proof}
+
+\begin{lemma}\label{nonbip}
+Let \(x\) be type A. Suppose \(F\) is a flat on the labels of \(G-x\), contains \(G-x\), and has one motion up to scale. The moving pairs on \(N=N(x)\) of that motion form a nonbipartite graph. Its interpolating quadratic has rank at least three.
+\end{lemma}
+\begin{proof}
+The rates on \(N\) detect the motions of \(G-x\), hence a body of \(F\) cannot contain \(N\). By \lem{variation} take a linear right inverse on the five labels. Perturbing the four coordinate lists in \(\mathcal L\) realizes arbitrary nearby unnormalized columns \(P_a^*\) on \(N\). Each body undergoes an invertible linear map near the identity. Normalize all columns by their last coordinates \(\lambda_a\).
+
+For a clique stress with weights \(\tau_{ab}\), take the matrix with off-diagonals \(-\tau_{ab}\) and diagonal row sums of the weights. It kills the homogeneous coordinate lists, hence also the unnormalized transformed lists. Multiplication on both sides by \(\diag(\lambda)\) therefore gives a stress at the normalized positions. The factors agree at shared labels. By the stress splitting and constant generic rank this transports the full stress space, multiplying edge weights by \(\lambda_a\lambda_b\). Orthogonality to stresses thus transports realizable rates by reciprocal factors.
+
+Apply this to the rates \(s\) on \(F\) of a nontrivial motion of \(G\). The transported rates still vanish on \(G-x\). For a realizing velocity let \(S'\) be its full symmetric matrix of augmented rates on \(N\) with zero diagonal. If \(\nu\) is the dependence of the unnormalized columns, then \(S'\diag(\lambda)\nu=0\) by interpolation on \(G-x\), which persists by rationality. Explicitly, the normalized columns have dependence \(\diag(\lambda)\nu\), and the rate matrix has entries \({P'_a}\tr(M+M\tr)P'_b\). Thus \(S=\diag(\lambda)S'\diag(\lambda)\) kills \(\nu\) and agrees with the original rates on the pairs in \(F\).
+
+The missing pairs are precisely the moving pairs for the motion of \(F\). If they admit a bipartition with signs \(\epsilon_a=\pm1\), summing \(\epsilon_a\nu_a(S\nu)_a\) cancels all missing terms. We obtain
+\[
+ \sum_{ab\in F\cap K(N)}(\epsilon_a+\epsilon_b)s_{ab}\nu_a\nu_b=0 .
+\]
+Varying the fifth column against the first four varies \(\nu\) over a projective open set. Thus all coefficients vanish. Three labels in one part give a triangle of \(\Phi\), impossible. Finally a nonzero quadratic of rank at most two factors into linear forms over \(\mathbb C\). Assign each zero to a vanishing factor. Within either part polarization vanishes, giving a bipartition. The zero quadratic would fix all pairs.
+\end{proof}
+
+
+\section{Deleting a neighbor on a flat with one motion}\label{loss}
+The next result turns the quadratic rank into a bound on the number of independent bars required at a neighbor. We use homogeneous coordinates to track a change of projective frame, as in the projective theory of infinitesimal rigidity \cite{izm}.
+
+\begin{prop}\label{deletioncost}
+Under the hypotheses of \lem{nonbip}, let \(v\in N(x)\) belong to a clique \(X\) of \(F\) of size at least four. Then \(r(F)-r(F-v)\ge6\).
+\end{prop}
+
+\begin{proof}
+Write the loss as \(3+k\). Pin \(X\del\{v\}\) on \(F-v\), whose tangent space \(S\) then has dimension \(k+1\). Three bars to the pins fix \(v\) on restoration. Take \(k\) remaining bars giving independent tests \(z\tr V_i\) on \(S\) at \(z=P_v\). They remain independent as \(z\) varies generically. Interpolate \(M(s)P_a=V_a(s)\) for \(s\in S\) on the four labels \(A=N(x)\del\{v\}\), called anchors in this section. For \(s\ne0\) on the restored kernel line \(g(z)\),
+\begin{equation}\label{restored}
+ M(s)z=0,\qquad \rk\big(M(s)+M(s)\tr\big)\ge3
+\end{equation}
+by \lem{classification} and \lem{nonbip}.
+
+Suppose \(k\le2\). The lines cannot be fixed, for then \(M(s)\) would kill generic \(z\). If they spanned a two-space, choose a test nonzero there. Its two entries as linear forms in \(z\) are independent, else the kernel line is fixed. Each row of \(s\mapsto M(s)z\) on that two-space is pointwise proportional to the test, hence a constant multiple by coprimality. Consequently \(M(s)\) has rank at most one, and its symmetric part has rank at most two, violating \eqn{restored}. Thus \(k=2\), the lines span \(S\), and the two test maps \(V_i\tr,V_j\tr:\R^4\to S^*\) each have rank at least two. Here \(V_i:S\to\R^4\) denotes the velocity map. At most one anchor is stationary, since two such anchors together with \(v\) would make \(M(s)\) kill three independent columns on restoration.
+
+We record a differential consequence used in both cases. If \(P_c\tr V_a=0\) identically on pinned motions and \(a\) moves, then
+\begin{equation}\label{differential}
+ \ker V_a\subseteq\ker V_c.
+\end{equation}
+Indeed the one-form \((p_c-p_a)\tr\dd p_a\) vanishes on the fiber. Its exterior derivative on \(s\in\ker V_a,t\in S\) gives \(u_c(s)\tr u_a(t)=0\). At nearby transformed positions \(Lp\) the velocities \(L^{-\mathsf T}u\) satisfy the pinned equations. Apply the same derivative on the new fiber to obtain \(u_c(s)\tr L^{-1}L^{-\mathsf T}u_a(t)=0\). These metrics contain an open set of symmetric matrices. Choosing \(u_a(t)\ne0\) gives \eqn{differential}.
+
+\subsection*{Coprime minors}
+First suppose the maximal minors of the two test rows are coprime. By \eqn{restored}, each row of \(M(\cdot)z\) belongs to their span. Its coefficients are homogeneous of degree zero with reduced denominators dividing all nonzero minors by Cramer's rule. They are constant in \(z\), giving
+\begin{equation}\label{factor}
+ M(s)=w V_i(s)\tr+b V_j(s)\tr .
+\end{equation}
+The columns \(w,b\) are independent by \eqn{restored}. They vary smoothly locally by solving the linear coefficient equations. All anchor velocities lie in \(D=\ang{w,b}\) and jointly detect \(S\), since a common kernel would by \eqn{factor} give a fixed vector killed by both tests for all \(z\).
+
+At most two anchor positions annihilate \(D\). The diagonal equations and at most one stationary anchor therefore give a rank-one anchor. Any rank-two anchor position would annihilate \(D\), contradicting \eqn{differential} applied to the rank-one anchor. Thus \(i,j\) lie outside \(A\). Write
+\[
+ V_i\tr P_a=h_a t_a,\quad V_j\tr P_a=k_a t_a,\quad
+ V_a=(w h_a+b k_a)t_a,\qquad t_a\in S^* ,
+\]
+with zero coefficients at a stationary anchor. Expand \(P_i=\sum c_aP_a,\ P_j=\sum d_aP_a\). Genericity makes the coefficients nonzero and \(r_a=c_a/d_a\) pairwise distinct. The diagonal equations at \(i,j\) give two relations among the \(t_a\), with lists \(c_a h_a,d_a k_a\), both nonzero since the tests have rank at least two. Stationarity of one anchor would force the other three functionals independent, which is impossible. The unique relation has all entries nonzero, else both coefficients vanish at one anchor. Hence any three \(t_a\) are independent and \(k_a/h_a=K r_a\) with \(K\ne0\). If \(P_a\) annihilated \(D\), \eqn{differential} would make two anchor functionals proportional. The diagonals now give
+\begin{equation}\label{cr}
+ \frac{w\tr P_a}{b\tr P_a}=-K r_a .
+\end{equation}
+In particular the four velocity lines are distinct.
+
+For generic \(q\in D\per\), the rows \(V_i\tr q,V_j\tr q\) are independent. Indeed any nonzero combination \(\alpha V_i\tr+\beta V_j\tr\) has rank three, as at most one coefficient \(\alpha h_a+\beta k_a\) vanishes. Moreover \(\ker V_i\tr=\ang{P_i}\) misses \(D\per\) except at zero, since \(P_i\in D\per\) would imply \(\rk V_i\le1\) by \eqn{differential}. Hence \(V_i\tr\) is injective on this plane. Pointwise dependence there would imply constant proportionality by comparing sums, yielding a combination of rank at most two.
+
+We next show that \(D\) has zero derivative on the pinned fiber. Each anchor position map has constant rank one, so it factors locally through a regular curve. Its augmented velocity line is determined smoothly by the point and the tangent to this curve. Along a tangent killing two anchors their distinct lines have zero derivative, and so does their span \(D\). The pairwise intersections of the kernels of three independent \(t_a\)'s span \(S\).
+
+By \eqn{cr} the cross ratio of the \(r_a\)'s equals that of the projections \([w\tr P_a:b\tr P_a]\), independently of the basis of \(D\). Both sides are unchanged by separate scalings of position columns. Apply a fixed projective map \(L\) near identity, normalizing by last coordinates \(\rho_h\), with velocities \(V'_h=L^{-\mathsf T}V_h/\rho_h\) as in \lem{onepivot}. The plane \(L^{-\mathsf T}D\), determined by the transformed lines, has zero derivative on the new fiber. Differentiate the identity there and pull back by \(L^{-1}\). Modulo individual scalings the positional derivatives are
+\[
+ \rho_h L^{-1}J V'_h=H V_h,\qquad
+ J=\diag(1,1,1,0),\qquad H=L^{-1}JL^{-\mathsf T}.
+\]
+The derivative is taken on the transformed fiber, even when \(HV_h\) fails to be tangent to the original fiber. With the plane fixed to first order the scalar identity is linear in \(H\). It extends rationally in \(L\), hence by continuity to \(H=qq\tr\), by taking first column \(q\) in \(L^{-1}\) and scaling the second and third columns toward zero.
+
+For generic \(q\in D\per\) all anchor derivatives now vanish. The derivatives at \(i,j\) are independently prescribable multiples of \(q\) by the independence above. For the ordered four entries use
+\[
+ C_0=\frac{(r_1-r_3)(r_2-r_4)}{(r_1-r_4)(r_2-r_3)},\qquad
+ \lambda_a=r_a\partial_{r_a}\log|C_0|.
+\]
+Each \(\lambda_a\ne0\) by the fractional linear dependence on a single entry. Invariance under translation, scaling and \(r\mapsto r/(1+\epsilon r)\) makes \(\lambda\) orthogonal to the three lists \(1/r_a,1,r_a\). Writing \(q=\sum q_aP_a\), variation at \(i\) and at \(j\) gives respectively
+\[
+ \sum_a\lambda_a q_a/c_a=0,\qquad \sum_a\lambda_a q_a/d_a=0 .
+\]
+Both identities hold throughout \(D\per\). The two covectors with coordinates \(\lambda_a/c_a,\lambda_a/d_a\) are independent by distinctness of the \(r_a\), hence span \(D\). Both annihilate \(P_i\), contradicting \(P_i\notin D\per\).
+
+
+\subsection*{A common divisor}
+The signed maximal minors give a quadratic kernel vector in a basis of \(S\). Any common quadratic factor would fix the kernel line. The remaining possibility is a real linear factor, since a nonreal factor brings its conjugate. Cancelling gives \(g(z)=\ang{Dz}\) with \(D:\R^4\to S\) of rank three, using new notation for \(D\). Polarizing \(M(Dz)z=0\) yields \(M(Dz)y=-M(Dy)z\). Thus \(M(s)\) kills \(\ker D\), and the induced bilinear map on \(S\times S\) is alternating. In the chosen coordinates
+\[
+ M(s)z=B(s\times Dz)
+\]
+for a \(4\times3\) matrix \(B\) of rank at least two by \eqn{restored}. These factors vary smoothly. Indeed solve for \(D'\) by equating coefficients in the two tests applied to \(D'z\). The solution space is a line because \(D'z\) is parallel to \(Dz\) and the independent linear entries force constant proportionality. Normalize one nonzero entry and recover \(B\) on lifts of a basis under \(D\). The construction uses rational operations of locally constant rank.
+
+If \(B\) has rank two, some anchor \(c\) has rank-two velocity map. Otherwise all \(DP_a\) lie in the plane perpendicular to \(\ker B\), since \(s\times DP_a\) fills \((DP_a)\per\) when \(DP_a\ne0\). Yet the four columns span the image of \(D\), of dimension three. Any rank-two anchor position annihilates \(\im B\), so at most two such anchors exist. With at most one stationary anchor there is a rank-one anchor \(a\). Now \(P_c\tr V_a=0\) contradicts \eqn{differential}.
+
+For rank three, normalize a generator of \(\ker B\tr\) to \(\bar b=(b,1)\). If necessary take a fixed rational projective change of coordinates making this point and all labels finite. In transported tangent coordinates \(M'=L^{-\mathsf T}ML^{-1}\), hence \(B'=L^{-\mathsf T}B,\ D'=DL^{-1}\). Work on the fiber at that placement.
+
+For each anchor \(\bar b\tr V_a=0\) gives \((b-p_a)\tr\dd p_a=0\). Put \(C_1=B\tr\dd\bar b\) in the tangent frame. Exterior differentiation on \(u,v'\) gives
+\[
+ (C_1u\times v'+u\times C_1v')\tr DP_a=0.
+\]
+Since the \(DP_a\) span, the cross product identity gives \((\operatorname{tr}C_1)I-C_1\tr=0\). Taking traces gives \(C_1=0\). Thus \(\dd\bar b\) has image in \(\ang{\bar b}\) and zero last coordinate, making \(b\) constant on the fiber.
+
+At a moving anchor \(Y_a=p_a-b\ne0\), as generic coincidence would persist and force stationarity. The top three rows \(B_0\) of \(B\) form an invertible matrix because \(\bar b\) is finite. The diagonal condition makes \(DP_a\) parallel to \(B\tr P_a=B_0\tr Y_a\). Applying the transformation law for cross products to \(B_0(s\times B_0\tr Y_a)\) gives
+\[
+ \dd Y_a=\lambda_a\,\omega\times Y_a,\qquad
+ \omega(s)=\det(B_0) B_0^{-\mathsf T}s
+\]
+with smooth nonzero scalars \(\lambda_a\) and a common coframe \(\omega\). For tangent fields \(U,V\) write \(u=\omega(U),v'=\omega(V),h=u\times v'\), \(\dd\omega(U,V)=Th\), and \(\dd\log|\lambda_a|=l_a\tr\omega\). The derivative of the scalar contributes \((l_a\tr u)v'-(l_a\tr v')u=-l_a\times h\) inside the cross product. The derivative of the position contributes
+\(\lambda_a[v'\times(u\times Y_a)-u\times(v'\times Y_a)]=-\lambda_a h\times Y_a\).
+Hence
+\[
+ 0=\dd^2Y_a(U,V)/\lambda_a
+   =\big(Th-l_a\times h-\lambda_a h\big)\times Y_a .
+\]
+For \(h\perp Y_a\) this yields \(h\tr Th=\lambda_a|h|^2\). Any two of these real planes share a nonzero vector. Thus the scalars coincide at all moving anchors. At least three anchors move, and their common rotation fixes all mutual rates. The restored quadratic vanishes on a three-space, contradicting \eqn{restored}. Indeed in a basis adapted to that space the symmetric matrix is supported in one row and column. The deletion bound follows.
+\end{proof}
+
+
+\section{Neighbors shared by different lows}\label{shared}
+At a vertex \(v\) write \(m\) for the number of pivots using it as mover and \(t\) for the number of adjacent type A lows. The degree bounds of \sect{movers} control \(m\). We now bound the cost of combining the two types.
+
+\begin{prop}\label{mix}
+If \(v\) meets distinct twin groups, then \(d_v\ge8\). If \(m,t>0\), then \(d_v\ge8\), with \(m+t\le5\) at degree eight.
+\end{prop}
+\begin{proof}
+Take a type A neighbor \(x\) and another low \(c\) counted at \(v\). Put \(B_c=N(c)\del\{v\}\). In both applications \(K(N(c))\) and \(K(B_c)\) will each gain one on \(G-x\). Define
+\[
+ H=G-x-v,\qquad L=G-x+K(B_c),\qquad F=\cl_R L,\qquad
+ h=r(H+K(B_c))-r(H).
+\]
+Then \(F\) has one motion and contains \(K(N(c))\). By Proposition~\ref{deletioncost} and independence of \(G-x\),
+\begin{equation}\label{lossineq}
+ 6\le r(F)-r(F-v)\le r(L)-r(L-v)=(d_v-1)+1-h=d_v-h .
+\end{equation}
+The middle inequality allows for extra pairs in \(F-v\).
+
+For two groups take \(c\) in the larger and \(x\) in the other. The gains follow from \lem{twins} and the absence of a triangle of \(\Phi\) on \(B_c\). Thus \(h\ge1\). If \(h=1\), the six rates on \(B_c\) for motions of \(H\) are multiples of one fixed list independent of \(z=P_v\). In the column basis \(B_c\) use the augmented list as mixed coefficients of a quadratic with zero squares. The nontrivial motion of \(G\) gives a nonzero multiple of this quadratic by interpolation. Its value at \(z\) is zero, impossible by genericity over the retained positions. Thus \(h\ge2\).
+
+Now take \(c\) a pivot with movers \(v,w\). The two-deletion argument in \lem{anchors} gives gain one on \(N(c)\) over \(G-x\). In the triangle frame on a nontrivial motion of \(G\), the velocity at \(w\) is a nonzero multiple of
+\[
+ (\mathbf z-z_4p_w)\times(p_c-p_w),\qquad z=(\mathbf z,z_4).
+\]
+This linear map has rank two with kernel \(U=\ang{P_c,P_w}\). The three rates to anchors recover this velocity. Hence \(B_c\) also has gain one. Choose two rates \(r_1,r_2\) with values \(\alpha(z)\ell_1(z),\alpha(z)\ell_2(z)\) for independent linear forms with common kernel \(U\). As \(z\) varies, the motions restrict to the same graph \(H\). The varying ratio implies independence of the two rows modulo \(H\). Thus \(h\ge2\), proving both degree bounds.
+
+Suppose \(d_v=8\). Equality in \eqn{lossineq} gives \(h=2\), and \(L-v\) spans \(F-v\). Each row of \(F-v\) modulo \(H\) is a fixed linear combination of \(r_1,r_2\). Indeed the rows omit \(v\), and row reduction uses the retained coordinate field, independently of \(z\).
+
+Let \(f\) span the motions of \(F\). Consider another counted low \(j\ne c,x\) and suppose \(f\) fixes \(N(j)\). The clique on \(B_j=N(j)\del\{v\}\) lies in \(F-v\). If \(j\) is a pivot, two of its rates on the motion of \(G\) have ratio given by independent linear forms with common kernel \(\ang{P_j,P_{w_j}}\) for its mate \(w_j\). The same ratio is given by forms in \(\ang{\ell_1,\ell_2}\). Coprimality forces the kernels equal, impossible for the distinct label pairs even when the mates coincide.
+
+If \(j\) is type A, interpolate \(M_sP_a=V_a(s)\) on \(B_j\) for motions \(s\) of \(H\). The mixed coefficients on that basis give
+\[
+ Q_s(Z)=Z\tr M_s Z=r_1(s)q_1(Z)+r_2(s)q_2(Z)
+\]
+for fixed quadrics through \(B_j\). They also vanish at \(P_j\). Indeed the four remaining spokes at \(j\) give \(V_j=-M_s\tr P_j\), so \(Q_s(P_j)=0\) for all \(s\), and the two rows are independent. On the motion of \(G\) the quadratic is nonzero by the triangle exclusion, and interpolation gives \(Q_s(z)=0\). Dividing by \(\alpha(z)\) gives the homogeneous identity \(\ell_1 q_1+\ell_2 q_2=0\). Thus \(q_1=b\ell_2,\ q_2=-b\ell_1\) for a nonzero linear \(b\). Among \(B_j\cup\{j\}\) at most \(w\) lies in \(U\), as \(c\) is nonadjacent to \(j\). Hence \(b\) vanishes on four independent columns, a contradiction.
+
+In fact \(f\) cannot fix four neighbors of \(j\). At type A, interpolation on \(G-x\) by \lem{twins} fixes the fifth after subtracting the rigid field on four. At a pivot, the rates are a nonzero multiple of those on \(G\) by the two-deletion argument. Any four include a mover and an anchor with nonzero rate.
+
+All five spokes of \(j\) occur in \(L\), and the added clique avoids \(j\) by nonadjacency. They gain five over \(L-j\) by \lem{five}. Any old implied four-clique would persist, and gain at most one on the neighbor clique would make it rigid after restoration. Thus stresses on \(L\) vanish on these \(m+t-2\) edges at \(v\). Its seven incident bars gain six over \(L-v\), so some dependence lifts to a stress using at least one of them. Equilibrium needs at least four nonzero coefficients there. Thus \(7-(m+t-2)\ge4\), giving \(m+t\le5\).
+\end{proof}
+
+
+\section{The structure at degree six}\label{six}
+Vertices of degree six have zero capacity in \eqn{target}. We prove that a type A low has at most two such neighbors. When two occur, their common neighborhood supplies two vertices of degree at least nine outside the original five-set.
+
+Fix a type A low \(i\) and a degree-six neighbor \(h\). Put
+\[
+ A=N(i)\del\{h\},\quad B=N(h)\del\{i\},\quad F=G-i-h,\quad x=P_h .
+\]
+Here \(|A|=4,\ |B|=5\). In this section a label also denotes its homogeneous column. The ten deleted edges leave a four-dimensional motion space \(W\) on \(F\). Choose linear representatives and interpolate \(T_w a=V_a(w)\) on \(A\). As in \eqn{stack}, form the rows
+\begin{equation}\label{sixstack}
+ Q_w(y)=y\tr T_w y,\qquad M_b(y)w=y\tr(V_b(w)+T_w\tr b),\quad b\in B .
+\end{equation}
+Adding a skew matrix to \(T_w\) changes the representatives by a rigid motion and leaves these rows unchanged. Let \(M(y)\) stack the five linear rows and \(Q(y)\) denote the quadratic row. At \(y=x\) their joint kernel \(E_x\) consists of motions extending to \(G-i\), as interpolation forces \(V_h=T_w x\). Thus the stack has rank two, and its minor identities hold polynomially in \(y\).
+
+The map \(w\mapsto Q_w\) is injective on \(E_x\) by polarization and neighbor gain two. On \(W\) it has rank at least three, since evaluation at generic \(x\) cuts one dimension from the quadratic space. The common constant kernel of the polynomial stack is zero by injection. The quadrics for \(w\in E_x\) cannot all vanish on the span of three labels of \(A\), as that would give a triangle of \(\Phi\).
+
+\begin{lemma}\label{ranktwo}
+The generic rank of \(M(y)\) is one.
+\end{lemma}
+\begin{proof}
+Rank zero is excluded by the stack rank. Suppose the rank is two. Then \(Q(y)\) belongs to the row space of \(M(y)\) over the rational function field. The four polynomial columns of \(M\) are independent over the constant field of the retained coordinates, by the common kernel assertion.
+
+\smallskip\noindent\emph{Reduction to two rows.}
+We use the elementary fact that a linear space of matrices of rank at most one has a common image line or a common row line, unless it is zero. Indeed two rank-one matrices with independent left and right factors have a sum of rank two. Fixing one nonzero member forces all others to share the same side, by comparing any two sharing different sides.
+
+The constant row span of \(M\) cannot contain a nonzero row \(\ell(y)v\) for fixed \(v\in W^*\). Otherwise restrict to \(W_0=\ker v\). The restricted matrices have generic rank one. The common row alternative would give a common kernel. Thus their values on \(w\in W_0\) are \(u d_w(y)\) with fixed \(u\) and three independent linear forms as \(w\) varies. By coprimality \(Q_w(y)=\lambda(y)d_w(y)\) on \(W_0\) with linear \(\lambda\), nonzero by injection on \(E_x\subset W_0\). The common kernel of the three forms contains at most one anchor column. Thus \(\lambda\) vanishes on three anchors by the diagonals, giving the excluded triangle.
+
+Normalize one evaluation by constant row and column operations to a leading \(2\times2\) identity with other blocks zero. Write a variable evaluation in blocks \(P,R,S,U\) in row order. The Schur complement in the sum of the normalized matrix and \(t\) times this evaluation gives
+\[
+ tU-t^2 S(I+tP)^{-1}R=0,\qquad U=0,\quad SR=0,\quad SPR=0 .
+\]
+If \(S\) is generically nonzero, \(R\) has rank at most one. Its last two polynomial columns are independent, excluding a common row line. Its fixed image line is killed by \(S\) and preserved by \(P\) generically, by the last two identities. Taking it as first coordinate of the leading block leaves the second row supported in the second entry, the excluded form. Thus \(S=0\) and all rows are constant combinations of two generically independent rows \(N(y)\).
+
+The maximal minors of \(N\) are coprime. Any quadratic common factor would give constant projective minors and hence a fixed row plane, contrary to column independence. For a linear factor, restriction to its hyperplane has rank at most one. Either a common image line or zero restriction would give a nonzero constant row combination divisible by the factor. A common row line allows at most three independent vector-polynomial columns, one on the hyperplane and two more in the transverse coordinate. Any nonreal factor brings its conjugate unless real up to scale. Thus Cramer's rule and homogeneity give
+\[
+ Q_w(y)=(Ly)\tr D_w y,\qquad N(y)w=D_w y ,
+\]
+where \(L,D_w\) are \(2\times4\) matrices and \(w\mapsto D_w\) is linear and injective. Indeed all reduced denominators divide the maximal minors.
+
+\smallskip\noindent\emph{Consequences for the velocities.}
+Subtract the skew matrix \(T_w-L\tr D_w\) from the representatives. Then
+\[
+ V_a=L\tr D_w a,\qquad V_b=D_w\tr c_b ,
+\]
+where \(c_b\) is the coefficient column expressing \(M_b\) in \(N\), minus \(Lb\). On \(E_x\), \(D_w x=0\) gives \(V_h=0\) in this frame. The \(c_b\)'s span two dimensions, since otherwise \(V_h=0\) would restore \(h\) subject to at most one test \(c_b\tr D_w x=0\).
+
+Rank zero of \(L\) contradicts injection. If \(L=c\lambda\tr\) has rank one, \(Q_w(y)=(\lambda\tr y)c\tr D_w y\). On \(E_x\) the forms \(c\tr D_w\) span two dimensions by injection and vanish at \(x\). Their common two-dimensional kernel thus contains at most one anchor by genericity. Again \(\lambda\) vanishes on three anchors.
+
+Suppose \(L\) has rank two. In the eight-dimensional matrix space the annihilator of the family \(D_w\) has dimension four. With \(c\otimes y\) denoting \(D\mapsto c\tr D y\), it contains
+\((La)\otimes a\) and \(c_b\otimes b\) by the diagonals. If \(b\in A\cap B\) with \(c_b\ne0\), the two velocity formulas give all tensors
+\(c_b\otimes y-(Ly)\otimes b\).
+Modulo \(b\) in the second factor they span dimension three. The tensor \(c_b\otimes b\) supplies a fourth. Thus projection modulo \(c_b\) in the first factor leaves tensors supported at \(b\) in the second, contradicting the existence of an independent \(c_{b'}\).
+
+Select two anchors with independent \(La\) and two labels with independent \(c_b\). The four labels are distinct. Their four tensors form a basis of the annihilator. At a new label, all four coordinates in this column basis are nonzero. Any nonzero tensor there would require a direction parallel to all four first factors. Thus three labels of \(B\) have \(c_b=0\) and the other two anchors \(a,a'\) have \(La=La'=0\).
+
+Pin the three stationary labels of \(B\) on \(F\). The displayed representatives already fix them uniquely. Both velocities at \(a,a'\) are perpendicular to their joining line, since their augmented columns annihilate \(a,a'\). Together they determine \(D_w a,D_w a'\) by injectivity of \(L\tr\). When both vanish, the two remaining anchor columns of \(D_w\) are each constrained to a line by the diagonals. At least one further independent constraint comes from a \(b\) with \(c_b\ne0\), whose coordinates at both remaining anchors are nonzero and whose direction cannot be parallel to both their \(L\)-images. Thus the pair velocity map has kernel dimension at most one and image dimension at least three.
+
+But the one-form \((p_a-p_{a'})\tr\dd p_a\) vanishes on this pinned fiber. The formulas persist locally, taking \(N\) from two actual rows and solving for \(L\) by coefficient comparison. Exterior differentiation gives
+\(u\tr v'-{u'}\tr v=0\)
+for any two velocity pairs \((u,v),(u',v')\). This alternating form is nondegenerate on two copies of the plane perpendicular to the joining line. A subspace on which it vanishes lies in its alternating orthogonal complement, so has dimension at most two. The contradiction rules out rank two.
+\end{proof}
+
+\begin{lemma}\label{activity}
+The sets \(A,B\) are disjoint. There are scalars \(c_b\) and a linear map \(w\mapsto d_w\in\R^4\) of rank three or four with
+\begin{equation}\label{active}
+ V_b=-T_w\tr b+c_b d_w,\qquad s_{ab}=c_b d_w\tr a,\qquad Q_w(b)=c_b d_w\tr b .
+\end{equation}
+At least two labels \(b\in B\) are \emph{active}, meaning \(c_b\ne0\), and the matrix with rows \((b\tr,c_b)\) is invertible.
+\end{lemma}
+\begin{proof}
+In the common constant kernel of \(M\), \(V_b=-T_w\tr b\). Thus \(Q_w\) vanishes on \(A\cup B\) and is singular on their overlap. It detects this kernel by the stack assertion. Projecting away \(t=|A\cap B|\) common columns leaves \(4-t\) variables through \(9-2t\) generic points. As in \lem{isolated}, the dimension is at most one for \(t=0\) and zero for \(t>0\). The kernel bound excludes a common row line. The rank-one alternative from \lem{ranktwo} gives \(M_b(y)w=c_b d_w\tr y\) with \(\rk d\ge3\), proving \eqn{active}. If \(c_b=b\tr z\) for all \(b\), then \(V_h=T_wx-zd_w\tr x\) satisfies all spokes with just the diagonal test left. The resulting stack rank of at most one contradicts rank two and proves invertibility.
+
+Rank three forces \(t=0\) by the kernel count. For rank four, an overlap has \(c_b=0\) by the last equality in \eqn{active} and surjectivity. Thus the quadrics are singular there. Two or more overlaps leave dimension at most one after the remaining anchor evaluations, contradicting rank at least three. At one overlap let \(m\) count active labels. The projected ternary quadrics vanish at three other anchors and \(4-m\) inactive labels, leaving dimension at most \(m-1\). Meanwhile \(\ker Q\) injects under \(d\) into the annihilator of the \(m\) active columns, of dimension \(4-m\). Their sum is less than four. Thus \(t=0\). Having just one active label would force all quadrics through eight points, leaving dimension two.
+\end{proof}
+
+
+\subsection{Two neighbors of degree six}
+\begin{prop}\label{recipients}
+Suppose \(a\in A\) also has degree six. Then \(N(a)=N(h)=B\cup\{i\}\), the other three labels of \(A\) have degree at least eight, and at least two labels of \(B\) have degree at least nine.
+\end{prop}
+\begin{proof}
+By \lem{activity}, \(a\) has five neighbors in \(F\). In the flats used below write \(s,u,p\) as in \lem{incident} at the label under consideration. For \(s\ge2\) the deletion loss is at least \((3s+4)/2+u\), and it is bounded above by the number of incident edges of any generating graph. Two bars with proportional nonzero rates on \(F\) each occur in a circuit of their union with \(F\), since the dependence modulo \(F\) lifts and neither bar is individually spanned. Such bars must be covered by bodies of any flat containing them and \(F\).
+
+\smallskip\noindent\emph{Rank four.}
+Suppose \(d\) is onto. Fix active \(b_0\), normalize \(c_{b_0}=1\), and set \(E=\cl_R(F+ab_0)\). Its motions satisfy \(d_w\tr a=0\), so \(aB\subset E\).
+
+First, the normalized list \(c\) is constant as \(a\) varies. The motions of \(F-a\) have dimension six by the loss of five independent bars. The motions restoring \(a\) restrict injectively to a four-space there. The fixed map to rates on \((A\del\{a\})\times B\) sends this four-space onto three independent copies of the line of \(c\) by surjectivity of \(d\). Its whole image has dimension at most \(3+6-4=5\). Two distinct lines would give disjoint three-spaces in this image.
+
+We claim that at most one pair inside \(B\) lies in \(E\). Otherwise for a column \(D\) specify a quadratic \(Q_D\), with symmetric polarization \(\mathcal B_D\), by
+\[
+ \begin{aligned}
+ Q_D(z)&=0 &&(z\in A\del\{a\}),\\
+ Q_D(b)&=c_b D\tr b &&(b\in B),\\
+ 2\mathcal B_D(b,j)&=c_bD\tr j+c_jD\tr b &&(bj\text{ one of two such pairs}).
+ \end{aligned}
+\]
+These ten tests are independent. Choose four columns of \(B\) including all endpoints as a basis. The fifth square has a mixed term outside the two selected products. Thus five squares and the two products are independent, and three further generic squares complete a basis because squares span the symmetric square. Hence \(Q_D\) depends linearly on \(D\) and is independent of \(a\).
+
+For generic \(y=P_a\) and any \(D\tr y=0\), take the motion with \(d_w=D\). It belongs to the motion space of \(E\) and its quadratic meets the ten conditions by \eqn{active}. Thus \(Q_D(y)=0\). Writing \(Q_D(y)=D\tr R(y)\) gives \(y\wedge R(y)=0\) identically. Coprimality of the variables gives \(R(y)=yL(y)\) with \(L\) linear. At \(B\) this yields \(L(b)=c_b\), contradicting invertibility in \lem{activity}.
+
+At \(a\) all active bars into \(B\) occur in circuits by \eqn{active}, so \(s\ge1\). At most one body there contains two labels of \(B\), since two containing the same pair and \(a\) would meet on three labels. Thus \(s+u\ge4\). For \(s\ge2\) the loss is at least seven, whereas \(F+ab_0\) uses six bars at \(a\). Hence \(s=1,u=3\) with loss six. The sole body through \(a\) contains precisely two active labels \(b,j\) and no further label of \(B\). Equality of losses gives that \(F-a\) spans \(E-a\).
+
+At least two of the five neighbors of \(a\) in \(F\), say \(z_1,z_2\), belong to that body, as at most three incident edges are uncovered. They differ from \(b,j\), whose active bars are outside \(F\). Pin the body minus \(a\), rigid on \(F-a\), and take a motion of \(F\) with \(d_w\tr a\ne0\). The column \(V_a\) annihilates \(a,z_1,z_2\). Thus, writing brackets for determinants,
+\[
+ \frac{c_b}{c_j}=\frac{[a,z_1,z_2,b]}{[a,z_1,z_2,j]} .
+\]
+The two linear determinants have distinct zero planes by genericity. Their ratio varies with \(a\), contradicting constancy.
+
+\smallskip\noindent\emph{Rank three.}
+Now \(E=\cl_R(F+A\times B)\) has motion space \(\ker d\), as \(A\) spans. For a nonzero motion there, \(Q_w\ne0\) by the common stack kernel assertion and vanishes on the nine labels. Its polarization is nonzero on each pair of them. Indeed, for a chosen pair take its endpoints and two others as basis and specialize the five remaining columns to the five basis-pair sums excluding that pair. The nine squares and the designated mixed product are independent, proving the generic assertion. Consequently pairs within either side are absent from \(E\), since the velocities on the two sides come from \(T_w,-T_w\tr\).
+
+At \(z\in A\) with \(d_w\tr z\) not identically zero, at least two active bars occur in circuits in distinct bodies. Thus \(s\ge2\) and \(s+u\ge5\), giving loss at least eight. Three cross bars at distinct anchors with independent evaluations generate \(E\) over \(F\), so the incident generator count at \(z\) is at most \(\deg_G z\). At most one anchor gives the zero evaluation by rank three. It must be \(a\), and the other three evaluations are independent.
+
+At \(a\) the generator needs just its original five bars. Here \(s+u\ge5\) and even \(s=1\) would force loss at least seven. Thus \(aB\) consists of uncovered coloops and exhausts the bars of \(F\) at \(a\). The neighborhood equality follows. At any active \(b\), the three bars to \(A\del\{a\}\) occur in circuits in distinct bodies, while \(ab\) is uncovered. Hence \(s\ge3,\ u\ge1\) give loss at least eight. Use the three generating bars at another active label to obtain \(\deg_F b\ge8\), hence \(\deg_G b\ge9\). There are at least two such labels by \lem{activity}.
+\end{proof}
+
+\section{The degree sum}\label{last}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assign a unit to each low. Each pivot sends half to each mover. Each type A low with all neighbors of degree above six sends a fifth to each. With one degree-six neighbor it sends a quarter to each of the other four. With two, it sends a quarter to each of the other three and an eighth to each of two external vertices supplied by Proposition~\ref{recipients}, chosen once for its twin group. These cases exhaust the possibilities by \lem{isolated} and Proposition~\ref{recipients}.
+
+For a group of size \(r\), charge the \(r/8\) at each external vertex equally to its two edges to the degree-six neighbors. Each charge is \(r/16\le1/4\) by \lem{twins}. These edges join non-lows, and Proposition~\ref{mix} makes the degree-six ends exclusive to the group. Thus all charges use distinct incident edges except for the explicitly combined group charges.
+
+Figure~\ref{fig:cost} compares the general estimate with the available capacity. We treat the three exceptional degrees individually.
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.81\linewidth]{capacity.pdf}
+\caption{For integer \(D\ge7\), at most \(D-5\) incident edges cost a half each. The others cost at most a quarter each. The resulting upper bound exceeds \(D-6\) by \(5/4,3/4,1/4\) at degrees seven, eight and nine, respectively.}\label{fig:cost}
+\end{figure}
+
+Consider a receiving vertex of degree \(D\) with counts \(m,t\) from \sect{shared}. Vertices of degree six receive zero by \lem{onepivot} and construction. At degree seven, if \(m=0\) then \(t\le4\) by Proposition~\ref{mix} and \lem{twins}. Otherwise \(t=0\) and \(m\le2\) by Proposition~\ref{many} or \(m=1\). The total is at most one. At eight, \(m=0\) costs at most two. For \(1\le m\le3\), Proposition~\ref{mix} gives \(m+t\le5\) when \(t>0\), also true for \(t=0\). Hence \(2m+t\le8\). External charges begin at degree nine.
+
+For \(D\ge9\), the cost is at most
+\begin{equation}\label{ordinary}
+ \frac m2+\frac{D-m}4=\frac{D+m}4\le\frac{2D-5}4,
+\end{equation}
+using \(m\le D-5\). The last expression is at most \(D-6\) for \(D\ge10\), and the first bound suffices at nine for \(m\le3\).
+
+At \(D=9,m=4\) we need to save one quarter among the five other edges. One unused edge suffices, as does a pair of external charges from \(r\le2\), costing at most \(1/4\) together. Otherwise, after deletion of all lows, each remaining neighbor of this mover is a degree-six endpoint adjacent originally to at least three type A lows. Its remaining degree is at most three. None can be the mate at a served pivot, whose original degree is at least seven by \lem{onepivot}. The implied pair to that mate survives by \eqn{delete}. Express its row in the remaining bars. At each remaining neighbor, equilibrium forces all incident coefficients to vanish by independence of at most three directions. The expression leaves the nonzero block at the mover unaccounted for, a contradiction.
+
+Thus each non-low receives at most \(D-6\). The total capacity is \(L-12\) by \eqn{target}, whereas the assigned units sum to \(L\). This contradiction proves equality at all orders. The maximality assertion follows from the characterization of \(C\) in \cite[Theorem 1.2]{one}.
+\end{proof}
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\baselineskip}{10.55pt}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
+\bibitem{graver} J.~E. Graver, Rigidity matroids, \emph{SIAM J. Discrete Math.} \textbf{4} (1991), 355--368. \href{https://doi.org/10.1137/0404032}{doi:10.1137/0404032}.
+\bibitem{maxwell} J.~C. Maxwell, On the calculation of the equilibrium and stiffness of frames, \emph{Philos. Mag.} \textbf{27} (1864), 294--299. \href{https://doi.org/10.1080/14786446408643668}{doi:10.1080/14786446408643668}.
+\bibitem{pg} H. Pollaczek-Geiringer, \"Uber die Gliederung ebener Fachwerke, \emph{Z. Angew. Math. Mech.} \textbf{7} (1927), 58--72. \href{https://doi.org/10.1002/zamm.19270070107}{doi:10.1002/zamm.19270070107}.
+\bibitem{laman} G. Laman, On graphs and rigidity of plane skeletal structures, \emph{J. Eng. Math.} \textbf{4} (1970), 331--340. \href{https://doi.org/10.1007/BF01534980}{doi:10.1007/BF01534980}.
+\bibitem{gss} J.~E. Graver, B. Servatius and H. Servatius, \emph{Combinatorial Rigidity}, Graduate Studies in Mathematics, vol.~2, American Mathematical Society, Providence, RI, 1993. \href{https://doi.org/10.1090/gsm/002}{doi:10.1090/gsm/002}.
+\bibitem{nguyen} V.-H. Nguyen, On abstract rigidity matroids, \emph{SIAM J. Discrete Math.} \textbf{24} (2010), 363--369. \href{https://doi.org/10.1137/090762051}{doi:10.1137/090762051}.
+\bibitem{weak} B. Jackson and S.-i. Tanigawa, Maximal matroids in weak order posets, \emph{J. Combin. Theory Ser. B} \textbf{165} (2024), 20--46. \href{https://doi.org/10.1016/j.jctb.2023.10.012}{doi:10.1016/j.jctb.2023.10.012}.
+\bibitem{whiteley} W. Whiteley, Some matroids from discrete applied geometry, in \emph{Matroid Theory}, Contemp. Math., vol.~197, American Mathematical Society, Providence, RI, 1996, 171--311. \href{https://doi.org/10.1090/conm/197/02540}{doi:10.1090/conm/197/02540}.
+\bibitem{one} K. Clinch, B. Jackson and S.-i. Tanigawa, Abstract 3-rigidity and bivariate \(C_2^1\)-splines I: Whiteley's maximality conjecture, \emph{Discrete Analysis} (2022), Paper No.~2, 50 pp. \href{https://doi.org/10.19086/da.34691}{doi:10.19086/da.34691}.
+\bibitem{two} K. Clinch, B. Jackson and S.-i. Tanigawa, Abstract 3-rigidity and bivariate \(C_2^1\)-splines II: Combinatorial characterization, \emph{Discrete Analysis} (2022), Paper No.~3, 32 pp. \href{https://doi.org/10.19086/da.34692}{doi:10.19086/da.34692}.
+\bibitem{jt26} B. Jackson and S.-i. Tanigawa, A proof of Graver's maximality conjecture, preprint, 2026. \href{https://arxiv.org/abs/2612.32313v1}{arXiv:2612.32313v1}.
+\bibitem{tay} T.-S. Tay and W. Whiteley, \href{https://www-iri.upc.es/people/ros/StructuralTopology/ST11/st11-07-a3-ocr.pdf}{Generating isostatic frameworks}, \emph{Structural Topology} \textbf{11} (1985), 21--69.
+\bibitem{stress} N.~L. White and W. Whiteley, The algebraic geometry of stresses in frameworks, \emph{SIAM J. Algebraic Discrete Methods} \textbf{4} (1983), 481--511. \href{https://doi.org/10.1137/0604049}{doi:10.1137/0604049}.
+\bibitem{ar} L. Asimow and B. Roth, The rigidity of graphs, \emph{Trans. Amer. Math. Soc.} \textbf{245} (1978), 279--289. \href{https://doi.org/10.1090/S0002-9947-1978-0511410-9}{doi:10.1090/S0002-9947-1978-0511410-9}.
+\bibitem{cruick} J. Cruickshank, On spaces of infinitesimal motions and three dimensional Henneberg extensions, \emph{Discrete Comput. Geom.} \textbf{51} (2014), 702--721. \href{https://doi.org/10.1007/s00454-014-9580-y}{doi:10.1007/s00454-014-9580-y}.
+\bibitem{dress} B. Jackson and T. Jord\'an, The Dress conjectures on rank in the 3-dimensional rigidity matroid, \emph{Adv. Appl. Math.} \textbf{35} (2005), 355--367. \href{https://doi.org/10.1016/j.aam.2005.03.004}{doi:10.1016/j.aam.2005.03.004}.
+\bibitem{izm} I. Izmestiev, Projective background of the infinitesimal rigidity of frameworks, preprint, 2008. \href{https://arxiv.org/abs/0804.2694}{arXiv:0804.2694}.
+\end{thebibliography}
+\end{document}
+

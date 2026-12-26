@@ -1,0 +1,172 @@
+# No adjacent degree-five vertices in a first discrepancy
+
+Internal research proof, December 8, 2026. Let $R$ denote the generic spatial bar-joint rigidity matroid and $C$ the generic planar quadratic cofactor matroid. All statements concern characteristic zero and generic placements.
+
+**Theorem.** Let $G$ be an $R$-dependent $C$-basis on the smallest number $n$ of vertices admitting such a basis. Two adjacent degree-five vertices cannot each serve as an anchor in the pivot at the other.
+
+**Consequences.** The degree-five vertices of $G$ form an independent vertex set. Incidence counting gives $n\ge22$. A further affine stress argument in Section 7 excludes orders 22 and 23, proving $R=C$ on all graphs with at most 23 vertices. A first discrepancy at order 24 would have twelve degree-five and twelve degree-six vertices, with exactly six edges among the latter. The general equality remains open.
+
+The proof uses [the degree-four reduction](LEMMA_AB.md), [Stage 4](STAGE4_ADJACENT_DEGREE_FIVE.md) and [Stage 5](STAGE5_ADJACENT_PIVOTS.md). Their relevant conclusions are restated where used.
+
+## 1. Two four-spoke stars
+
+Assume that $x,y$ are adjacent degree-five vertices in $G$ and are mutual anchors. The four exterior neighbors of $x$ form $A=\{a,b,p,q\}$. The anchor triangle at $x$ is $yab$ and the moving endpoints are $p,q$. Similarly $B=\{e,f,r,s\}$ consists of the four exterior neighbors of $y$, its anchor triangle is $xef$, and $r,s$ move. The two lists may overlap. Write $X,Y$ for the independently variable positions of $x,y$. Hold the exterior $F=G-\{x,y\}$ fixed at a generic placement. Any particular generic pivot labeling may be fixed under this variation, as in Stage 5.
+
+The exterior has $3n-15$ independent edges on $n-2$ vertices. Write $W$ for its three-dimensional spatial flex space modulo rigid motions, and $h_{ij}(u)=(i-j)\cdot(u_i-u_j)$ for a bar rate on $W$. Here a vertex letter in a vector expression denotes its position. The edges $ab,pq,ef,rs$ are implied by $F$. This follows from Stage 4's fundamental-circuit exchange: a bar implied in $G-x$ with both ends away from $y$ is already implied in $F$, and likewise with the centers exchanged.
+
+Write $\alpha_i(Z)$ for the affine barycentric coordinates of a probe $Z$ in the tetrahedron $A$. Restoring a vertex at $Z$ with four spokes to $A$ imposes the single compatibility row
+\[
+ Q_A(Z)=\sum_{i<j\in A}\alpha_i(Z)\alpha_j(Z)h_{ij}
+\]
+on $W$. Three spokes determine the new velocity, and the fourth is exactly this compatibility condition by affine equilibrium. Define $Q_B$ analogously, with coordinates $\beta$. Let $P_A$ be the span of all $A$-internal bar rates in $W^*$. It is also the span of the values of $Q_A$, by evaluating at edge midpoints. The same holds for $B$. Each $Q$ is generically nonzero by independence of the corresponding one-center deletion. Each has **varying projective direction**. For example, if $Q_B$ had constant direction, its generic value would span $P_B$, and $G-x$ would imply all bars of $K_B$. Each of these exterior bars would then already be implied by $F$ by the circuit exchange, contrary to $Q_B\ne0$.
+
+On $\ker Q_B(Y)$ restore $y$ and pin the triangle $yab$. The pivot definition gives $u_p=v,\ u_q=\rho(Y)v$ with $\rho(Y)\ne0$ and $v$ ranging over $(p-q)^\perp$. The two rows $h_{ap},h_{bp}$ are independent even after restriction to this plane, since $a,b,p,q$ are affinely independent. Also $h_{aq}=\rho(Y)h_{ap}$ and $h_{bq}=\rho(Y)h_{bp}$ there. Thus on $W$ the rows $h_{aq}-\rho h_{ap}$ and $h_{bq}-\rho h_{bp}$ are both multiples of $Q_B(Y)$. Their exterior product vanishes. As a polynomial in $\rho$ it has nonzero quadratic coefficient $h_{ap}\wedge h_{bp}$, so only finitely many ratios occur. The ratio is rational in $Y$ by solving the generic linear pinning and by taking any nonzero pivot component. It is therefore a constant over the fixed exterior. Since the direction of $Q_B$ varies, both differences vanish identically on $W$. We have shown
+\[
+ P_A=\langle h_{ap},h_{bp}\rangle,\qquad
+ h_{aq}=\rho h_{ap},\quad h_{bq}=\rho h_{bp}.
+ \tag{1}
+\]
+Here and below brackets denote linear span. The same statements hold for $B$ with its own fixed nonzero ratio.
+
+The two planes $P_A,P_B$ are distinct. To see this use Stage 4's stress compatibility identity
+\[
+ \sum_{i\in A,j\in B}\alpha_i(Y)\beta_j(X)h_{ij}
+       = d_x Q_A(X)+d_y Q_B(Y).
+\]
+The stress has been normalized to weight one on $xy$, possible by the degree-four reduction. Project to the quotient by $P_A+P_B$ before specializing $Y=i,\ X=j$. Every cross rate lies in $P_A+P_B$, so the clique on $A\cup B$ is implied by $F+K_A+K_B$. This is a statement about ordinary edges on $n-2$ vertices, so it transfers to $C$. Over that clique the nine edges restoring $x,y$ gain at most six in $C$, by the complete-graph ranks. Over $F$ they gain nine. Hence the two cliques together gain at least three over $F$. This proves the assertion. Write $\ell=P_A\cap P_B$, a line.
+
+## 2. The outside anchors
+
+Let $D=\{a,b,e,f\}$ as a set of distinct vertices. All its internal rates lie in $\ell$. In fact, on $\ker P_A$ pin the rigid tetrahedron $A$. Restoring $x$ with its four spokes fixes $x$, for every generic $X$. Both $xe,xf$ are implied in $G-y$, by its anchor triangle. For a fixed such exterior motion, $(X-i)\cdot u_i=0$ for every generic $X$ and for $i=e,f$, giving $u_i=0$. Thus the rates vanish on $\ker P_A$. Interchanging the centers puts the rates in $P_B$ too. No moving endpoint of one quadruple can be an outside anchor of the other. For example $p\in\{e,f\}$ would put the two independent rows $h_{ap},h_{bp}$ in $\ell$. For $q$ use (1).
+
+We also need the following consequence of the degree-four reduction. **No spatially implied $K_5$ containing $xy$ can occur in $G$.** Put $I=G-xy$. It is $R$-independent by the degree-four reduction and spans $G$ in $R$. For each edge $k\ne xy$ in the spatial closure of $G$, we have $k\in\operatorname{cl}_C(I)$. Otherwise $I+k$ would be $C$-independent and $R$-dependent with at least one of $x,y$ still of degree four. This contradicts the degree-four reduction. If the stated $K_5$ were spatially implied, all its edges besides $xy$ would be cofactor-implied by $I$. The cofactor $K_5$ circuit would then put $xy$ in $\operatorname{cl}_C(I)$, contradicting cofactor independence of $G$.
+
+If $|D|=3$, the rigid tetrahedra $xyab$ and $xyef$ in the spatial closure of $G$ share three noncollinear vertices. They imply a $K_5$ containing $xy$.
+
+If $|D|=4$, write $Q_D$ for the same tetrahedral compatibility polynomial on $D$. Restoring $x$ to $A$ implies all four $xD$ bars in $G-y$, whence $Q_D(X)$ is proportional to $Q_A(X)$ for generic $X$. Its values also lie in the fixed line $\ell$, whereas $Q_A(X)$ varies in direction. Thus $Q_D=0$ identically. Evaluation at the six midpoints shows that $D$ is rigid in $F$. In $G$ each center has all its spokes to $D$ present or implied by the anchor triangles. It follows that $D,x,y$ form an implied rigid clique, again containing the forbidden $K_5$. Only the common pair $\{e,f\}=\{a,b\}$ remains.
+
+## 3. Spatial probe at a common anchor pair
+
+Pin $a,b$. The pinned exterior space $W'$ has dimension four. Its trivial subspace is the line of rotations $R_0$ about $ab$, and $W'/R_0=W$. Restoring a probe $z$ attached to $a,b$ allows the remaining axial rotation to pin $z$ too. The exterior in this gauge is parameterized by all of $W'$. Up to sign, an extra probe spoke to $i$ has row
+\[
+ f_i(Z)(u)=(Z-i)\cdot u_i .
+\]
+Restoring the outside star of $y$ therefore gives the two-plane $E_B(Y)=\ker(f_r(Y),f_s(Y))$ in $W'$. It projects bijectively to $\ker Q_B(Y)$ in $W$ by uniqueness of the center velocity and of the pinning at $a,b,y$.
+
+In this pinning $u_q=\rho u_p$ and $u_p\perp(p-q)$ by the pivot and (1). Hence all the $E_B(Y)$ lie in the fixed hyperplane $K_0=\ker((p-q)\cdot u_p)$, and $u_q=\rho u_p$ on it: the varying two-planes span this hyperplane. The functional defining it is nonzero on the axial rotation by affine independence of $a,b,p,q$. The interchanged construction gives $K_1=\ker((r-s)\cdot u_r)$ with analogous properties and $E_A(X)\subset K_1$.
+
+For generic $X$, the plane of rows $\langle f_p(X),f_q(X)\rangle$ contains $K_0^\perp$ (annihilator in the dual). Indeed $f_q-\rho f_p$ vanishes on $K_0$ and is generically nonzero. If it vanished identically on $W'$ for all $X$, comparing linear and constant terms in $X$ would give $u_q=\rho u_p$ and $(p-q)\cdot u_p=0$ even on the axial rotation. This is impossible. The same plane contains $K_1^\perp$ since its kernel is $E_A(X)$. Its projective position varies because $\ker Q_A(X)$ varies. Thus the two fixed annihilator lines coincide, and $K_0=K_1$.
+
+Use this common hyperplane as the representative space for $W$. Both endpoint maps $u_p,u_q$ have rank two, are nonzero scalar multiples, and have image $(p-q)^\perp$. The analogous statements hold for $r,s$. The row space of the components of $u_p$ is $P_A$ by (1), and that of $u_r$ is $P_B$. If the pairs shared just one endpoint, its image would be both perpendicular planes, impossible at generic positions. If they shared both endpoints, $A=B$ and $P_A=P_B$. Thus $p,q,r,s$ are distinct.
+
+Two facts about ordinary graph edges will transfer to $C$.
+
+1. On the smaller graph $F+za+zb$, the four probe bars $zp,zq,zr,zs$ gain at most three ranks at **one and the same** generic $Z$. In $W'$ each pair of rows spans a plane containing the same annihilator $K_0^\perp$.
+2. At most one of $h_{pr},h_{ps},h_{qr},h_{qs}$ belongs to $\ell$. On the line $\ker P_A$, the velocities of $p,q$ vanish and those of $r,s$ are nonzero proportional multiples of a fixed $v\perp(r-s)$. They are nonzero because $P_A\ne P_B$. Two cross rates in $\ell$ meeting different members of $\{p,q\}$ would force $v$ orthogonal also to $p-r,q-r$, since $r,s$ have the same projection on $(r-s)^\perp$. The three normals are independent by affine independence of $p,q,r,s$. If the two cross bars meet the same member of $\{p,q\}$, exchange the roles of the two pairs. Membership in $\ell$ means exactly that the ordinary bar is in the closure of each of $F+K_A$ and $F+K_B$. Thus it can be tested on $F$ in either matroid.
+
+## 4. The planar cofactor comparison
+
+Use the projective version of the planar cofactor representation. At each vertex assign a quadratic form on the two-dimensional vector space of lines through it. A bar equates the values of the two forms at the same joining line. For a finite point one can use the two components of the direction vector of that line as coordinates, recovering the usual row $(d_x^2,d_xd_y,d_y^2)$. A projectivity takes pencils linearly to pencils and preserves this representation up to invertible changes of vertex coordinates and row scales. Global quadratic forms on the three-dimensional space of homogeneous line coordinates restrict to trivial motions.
+
+Using only $a,b$, take a projectivity putting them at the horizontal and vertical points at infinity, respectively. All other terminal coordinates remain generic over the field of the anchors. Pin $a,b$. A trivial motion can achieve this pinning because the restrictions of a global quadratic to their two pencils can be prescribed arbitrarily subject to agreement at the common line $ab$. This agreement holds for every exterior motion since $ab$ is implied. To see the extension directly, take coordinates in which the two pencil planes are coordinate planes and specify the five shared quadratic coefficients. One global quadratic remains, the product of the linear equations of the two pencil planes. At each finite vertex it represents the same triple $(0,1,0)$ after a common scaling. Denote this residual motion by $t_0$.
+
+The pinned exterior $W'_C$ again has dimension four. Write $V\subset (W'_C)^*$ for the annihilator of $t_0$. All ordinary exterior bar rates lie in $V$. The cliques $K_A,K_B$ give planes $P_A^C,P_B^C\subset V$ and a line $\ell_C=P_A^C\cap P_B^C$, by ordinary edge ranks on $F$. In components at $p$ write the cofactor velocity as $(P_1,C_p,P_2)$, with the entries regarded as linear forms on $W'_C$. The two anchor directions give $P_1,P_2$ as a basis of $P_A^C$. Equation (1) transfers only as pairwise parallelism and nonvanishing of ordinary bar rows. Accordingly at $q$ write $(U P_1,C_q,V_q P_2)$ for some nonzero scalars $U,V_q$. Since $pq$ is implied,
+\[
+ C_q=C_p+t_{pq}(1-U)P_1+(1-V_q)P_2/t_{pq},\qquad
+ t_{ij}=(i_x-j_x)/(i_y-j_y).
+\]
+A normalized probe row to $i$ in the gauge pinning $a,b,z$ is
+\[
+ F_i(z)=t_{zi}u_i^1+u_i^2+u_i^3/t_{zi}.
+\]
+Each row evaluates to one on $t_0$. In particular $F_p,F_q$ lie in the three-space $S_A=\langle P_1,P_2,C_p\rangle$ and $S_A\cap V=P_A^C$. Use the analogous $S_B$ and rows for $r,s$. The spaces $S_A,S_B$ are distinct and intersect in a two-space $K$ satisfying $K\cap V=\ell_C$.
+
+In the projective plane of $S_A$, let $j_A(z)$ be the point where the line through $F_p(z),F_q(z)$ meets the projective line of $K$. It is defined generically: the two rows generically span a plane by the transferred two-spoke rank, and $F_p$ alone ranges along a nondegenerate conic spanning $S_A$. Define $j_B$ similarly. By the same-probe rank bound in Section 3 these intersection points agree generically. Denote the common rational map by $j$. It is nonconstant. Otherwise both pairs of rows, even with *independently placed* probes $X,Y$, would contain one fixed line in the vector dual and give total rank at most three. In $G$ over $C$, pin $a,b,x$. The bars $ya,yb,xy$ then fix $y$ (the third direction is generic). The five center-and-anchor bars $xa,xb,ya,yb,xy$ impose no restriction on $F$ in this gauge. The remaining four bars on $W'_C$ must have rank four by independence of $G$. This gives the required contradiction to constancy.
+
+Choose $e_0$ spanning $\ell_C$ and $m\in K$ with $m(t_0)=1$. The affine coordinate of $j$ is given by imposing incidence of $m+\lambda e_0$ with each probe line. The coefficient of $\lambda$ is its pole polynomial. In each calculation below use the same $m,e_0$; the resulting primitive numerator and pole agree for $A$ and $B$ up to one common nonzero scalar, by uniqueness of relatively prime representatives in two polynomial variables.
+
+## 5. The pole polynomial
+
+Translate and separately rescale the coordinate axes for the calculation with $A$, making $p=(0,0)$ and $q=(1,1)$. This rescales the choice of $P_1,P_2$ and preserves all coordinate lines, polynomial bidegrees, and constancy of ratios within each component. Write $z=(x,y)$, $H=(1-V_q)x-1$ and $J=(1-U)y-1$. In the basis $(P_1,P_2,C_p)$, clear denominators of $F_p\wedge F_q$ and remove the common factor $x-y$. A covector giving the resulting probe line has coefficients
+\[
+ N_A=\big(y(y-1)H,\quad x(x-1)J,\quad -y(x-1)J-x(y-1)H\big). \tag{2}
+\]
+This follows by using $t_{zp}=x/y$, $t_{zq}=(x-1)/(y-1)$ in the preceding formulas. Incidence with $m$ and $e_0$ gives raw numerator $-N_A(m)$ and raw pole $N_A(e_0)$. At $(0,1),(1,0)$ the first two entries vanish and the last entry is nonzero since $U,V_q\ne0$. The raw pole vanishes there while the numerator is nonzero. At $p,q$ all three entries vanish.
+
+In the original common coordinate axes set $X_A(x)=(x-p_x)(x-q_x)$ and $Y_A(y)=(y-p_y)(y-q_y)$, and similarly $X_B,Y_B$ for the other pair. Since $e_0\in P_A^C$, the raw pole belongs to
+\[
+ \langle X_A,\ yX_A,\ Y_A,\ xY_A\rangle . \tag{3}
+\]
+In particular its bidegree is at most $(2,2)$. The two off-diagonal corners of the $A$ grid are genuine poles, and the same holds for $B$.
+
+**Cancellation.** No vertical or horizontal line divides both raw polynomials for either pair, even over the algebraic closure of the coefficient field. To see this for $A$, first take a vertical line $x=c$ with $c\notin\{0,1\}$. As $y$ varies, $F_p$ traces a nondegenerate conic. The line covector (2) is generically nonzero there since $x(x-1)J$ does not vanish identically. If both incidences vanished, the probe line would contain $m,e_0$ and hence equal the fixed line of $K$. This would put the conic in a line. For $x=0$ use $F_q$, which still varies along its conic, and the first coefficient of (2), which is generically nonzero there. For $x=1$ use $F_p$ and $H(1)=-V_q\ne0$. The equality between (2) and the line through a moving row persists on a special axis by polynomial incidence, or by clearing that row's own denominators. Exchanging axes proves the horizontal case, using $J(0)=-1$ and $J(1)=-U$. Both conics are nondegenerate because $P_1,P_2,C_p$ are independent and $U,V_q$ are nonzero.
+
+If the raw numerator and pole for *either* pair have a nonconstant common divisor, that divisor has positive degree in both variables. Reducing the pole then leaves bidegree at most $(1,1)$. The two grids have the same reduced pole up to scale. It must vanish at the four genuine poles
+\[
+ (p_x,q_y),\ (q_x,p_y),\ (r_x,s_y),\ (s_x,r_y).
+\]
+These are four generic planar points: the operation permutes the four algebraically independent $y$-coordinates while keeping the independent $x$-coordinates. The evaluation matrix of $1,x,y,xy$ at four generic points is nonsingular (for example it is nonsingular at the four corners of a unit square). Thus no nonzero polynomial of bidegree at most $(1,1)$ can vanish there. The reduced pole is nonzero by nonconstancy of $j$. This excludes all cancellations.
+
+**The uncancelled pencil.** Now numerator and pole from the two grids agree up to one common scalar already before reduction. Write the pole as $X_A F(y)+Y_A T(x)$ with $F,T$ affine. It vanishes on all four corners of the $B$ grid. At those corners $F(y)/Y_A(y)=-T(x)/X_A(x)$ equals a single constant $k$. Interpolation at the two $B$ abscissas and ordinates yields $F=k(Y_A-Y_B)$ and $T=-k(X_A-X_B)$, using the monic quadratics and the degree bound one. Thus the common pole is a nonzero multiple of
+\[
+ X_B Y_A-X_A Y_B . \tag{4}
+\]
+The expression as $X_B$ times an affine function of $y$ plus $Y_B$ times an affine function of $x$ is unique, by evaluating first at the roots of $X_B$ and then at those of $Y_B$.
+
+At $z=p$ or $q$, (4) in its $B$-grid decomposition has two individually nonzero terms. Indeed $X_A(x)=Y_A(y)=0$ there and $X_B(x),Y_B(y)$ are both nonzero. By (2) applied to $B$, the first two coefficients of $N_B$ therefore cannot vanish together there. The two normalized rows $F_r(z),F_s(z)$ at these points are distinct: all denominators and the removed joining-line factor for $B$ are nonzero at these generic points. Yet $N_B$ vanishes on both $m$ and $e_0$ there, since $N_A$ vanishes identically at $p,q$ and the two raw pencils agree up to scale. The $B$ probe line must be the line of $K$. Hence $F_r(p),F_s(p),F_r(q),F_s(q)$ all lie in $K$. Exchanging the grids gives the reverse endpoint evaluations as well. For each of the four cross bars $ij$, the difference $F_i(j)-F_j(i)$ is its ordinary cofactor rate up to a nonzero scalar and vanishes on $t_0$. Consequently **all four cross rates lie in $K\cap V=\ell_C$**. The spatial bound in Section 3 permits at most one. Both statements concern ordinary closures on $F$, where the matroids agree. This contradiction finishes the common-pair case and proves the theorem.
+
+## 6. Consequences and the remaining obstruction
+
+Stage 4 excludes an affine low vertex next to another low vertex. Stage 5 excludes the moving/moving and moving/anchor assignments; its Section 6 gives the local classification used here. The theorem above excludes the last adjacent assignment. Thus every degree-five vertex in a first discrepancy has five high neighbors (degree at least six). If there are $l$ degree-five vertices, the identity $\sum_v(6-\deg v)=12$ gives $l\ge12$. Their $5l$ incident edges are distinct, giving $3n-6\ge5l\ge60$, or $n\ge22$. At $n=22$ equality holds throughout. All edges run between the two degree classes, and the ten high vertices have degree six. A pivot's moving pair is an actual or implied edge of the high subgraph by Stage 5. At this order that subgraph is empty, excluding every pivot.
+
+There is a concrete remaining rank comparison at arbitrary order. Choose two low vertices $x,y$. They are nonadjacent, though they may have common neighbors. Deleting them leaves $3n-16$ independent edges on $n-2$ vertices and four flexes modulo trivial motions. In either representation each five-spoke star, restored by itself, imposes a two-dimensional span of compatibility rows on these four flexes: three independent spokes determine the new center velocity, and the one-center deletion is independent. For independent placements of the centers the two spans intersect in exactly one line in $R$ (the unique stress) and intersect trivially in $C$ (basis independence). All spokes terminate at high vertices. Sections 7–8 use this separation, first to exclude the small all-affine cases and then to restrict the possible geometric forms of the distinction at arbitrary order.
+
+## 7. A rank obstruction for separated affine centers
+
+The counting bound in Section 6 can be improved with the special form of a stress at an affine center. Let $h$ count the high vertices and $l$ the low vertices. In this section first assume all low sites are affine. Write $E$ for the span of the ordinary spatial edge rows on the high subgraph, of dimension $e=3h-6-2l$. At each low center $i$ the stress diagonal is zero by Stage 4, Section 1, applied to the unique stress on $G$. With $H_j=(h_j,1)$ the homogeneous vector of high vertex $j$, the five incident weights must therefore be a scalar times the unique dependence $\mu_i$ among its five neighbor vectors $H_j$. Extend $\mu_i$ by zero on the other high vertices.
+
+For independently variable low position $Z_i$, the corresponding load on the high vertices, up to sign, has components $\mu_{ij}(Z_i-h_j)$. Denote the span of these loads for one center by $U_i$. Their projective directions are generic in $U_i$: homogenizing $Z_i$ gives the linear map $(v,t)\mapsto(\mu_{ij}(v-t h_j))_j$, and the chart $t=1$ is dense projectively. All $U_i$ depend only on high positions. Equilibrium of the unique stress forces one generic load from each $U_i$ to be linearly dependent modulo $E$. For every proper subset of low centers, the corresponding generic loads are independent modulo $E$. A dependence would give a stress on the high graph plus just those stars, by putting the scalar multiples of $\mu_i$ on the spokes and balancing the high load in $E$. This smaller graph is cofactor independent and hence spatially independent by minimality.
+
+It follows that
+\[
+ \dim(E+\textstyle\sum_i U_i)\ \le\ e+l-1. \tag{5}
+\]
+Indeed, in the quotient by $E$, all proper subfamilies satisfy the dimension inequalities for independent representatives. If the full sum had dimension at least $l$ there too, Rado's theorem would give independent representatives. A nonzero determinant for one such choice gives independence for generic choices, contrary to the stress. Rado's theorem here can be applied to a finite basis of each subspace. [Rado, independent transversals](https://doi.org/10.1093/qmath/os-13.1.83)
+
+Let $M=\langle\mu_i\rangle$ in the coordinate space on high vertices and put $r=\dim M$. The sum of the $U_i$ is the image of $M\otimes\mathbb R^4$ under the blockwise linear map above, sending the $j$th four-vector $(v_j,t_j)$ to $v_j-t_j h_j$. A kernel element has blocks $\lambda_j H_j$. Each of its four columns belongs to $M$, and every member of $M$ is a dependence among the $H_j$. Hence $\sum_j\lambda_jH_jH_j^T=0$. The generic squares $H_jH_j^T$ have rank $\min(h,10)$. For an explicit ten-point interpolation witness take the origin, the six signed coordinate unit vectors, and the three sums of two different positive unit vectors. A quadratic vanishing at all ten has successively zero constant, linear, pure square and mixed coefficients. Thus
+\[
+ \dim\textstyle\sum_i U_i\ \ge\ 4r-\max(0,h-10). \tag{6}
+\]
+
+The rank $r$ is a function of just the neighborhoods. For nonempty $T$ let $N(T)$ be the union of the high neighbors of its low vertices. Then
+\[
+ r=\min_{\mathcal P}\sum_{T\in\mathcal P}(|N(T)|-4), \tag{7}
+\]
+where $\mathcal P$ ranges over partitions of the low vertices. To see this, start with a generic homogeneous $4\times h$ matrix. Intersect the five-coordinate subspace of each low star with its generic codimension-four kernel. The resulting lines are its neighbor dependencies. The generic subspace intersection theorem gives (7), as the coordinate spaces in a block span exactly $|N(T)|$ dimensions. Passing to affine homogeneous coordinates scales columns by an invertible diagonal matrix and preserves every coordinate subspace and the dimensions of the sums of their intersections. The normalized affine coordinates are generic. Repeated neighborhoods may be kept as indexed copies: putting duplicate copies together leaves the minimum unchanged, since removing duplicates from other blocks can only reduce the cost. [Raz and Wigderson, Theorem 5.5 and Section 7](https://www.math.ias.edu/~avi/PUBLICATIONS/RazWi2019.pdf#page=21)
+
+For each nonempty $T$, cofactor independence of its $5|T|$ spokes and the complete-graph rank bound give $2|T|\le3|N(T)|-6$. Thus $|T|\le4(|N(T)|-4)$. At five neighbors this follows by integrality; at six or more the inequality is strict. Summing over the blocks of a minimizing partition yields $l\le4r$. Equality requires blocks of four low vertices with the very same five high neighbors.
+
+**Orders 22 and 23.** The incidence count forces $l=12$ at either order, with all high degrees six. The pairs $(h,e)$ are $(10,0)$ and $(11,3)$. A pivot would require four distinct high bars in the closure of the high subgraph, the three anchor edges and the separate moving edge, by Stage 4's fundamental-circuit exchange applied to each. A graph with at most three high edges implies no further high edge: a generic spatial circuit has minimum degree four and at least ten edges. Thus every low site is affine. If $r=3$, equality in $l\le4r$ forces three groups of four low vertices, each on its own five neighbors. Two of the groups cannot share a high vertex of degree six since they would use eight incidences there. This would require fifteen high vertices. Therefore $r\ge4$. Equation (6) gives dimension at least 16 at order 22 and at least 15 at order 23. The respective upper bounds in (5) are 11 and 14. Both orders are excluded, so **$R=C$ through 23 vertices**.
+
+**What survives at order 24.** Counting permits $l=12$ or $13$. With $l=13$ we have $h=11,\ e=1$. There can be no pivot, and $13\le4r$ gives $r\ge4$. Equation (6) gives at least 15, whereas (5) allows only 13. The remaining possibility has twelve low vertices and twelve high vertices, all of degree six on the high side, with exactly six edges among the high vertices. Here a high triangle and a disjoint high edge can occur, allowing the pivot possibility. The two-center comparison in Section 6 still applies. The estimates in this section do not exclude that remaining degree pattern or general mixtures of affine sites and pivots.
+
+## 8. Two possibilities for the remaining pair of stars
+
+For any two nonadjacent low vertices, use the four-dimensional spatial space $W$ of Section 6. The two compatibility rows of each star span a vector plane in $W^*$, hence a projective line in $\mathbb P(W^*)=\mathbb P^3$. The line varies rationally in that center's position by elimination of three spokes. The union of its vector planes spans exactly the space of bar rates on its five-neighbor clique. One inclusion holds because a flex rigid on the neighbors always extends to the center. For the reverse inclusion use the four-spoke condition $Q_T(Z)$ on each four-neighbor subset $T$. It belongs to the two-row span at generic $Z$, and each edge midpoint specialization gives the corresponding bar rate.
+
+Neither line family is constant. Otherwise its fixed vector plane would already contain all of its neighbor-clique rates. Restoring the center alone would imply that entire clique. In the graph with the other low vertex deleted, each such implied ordinary edge avoids this restored low center, so the Stage 4 circuit exchange implies it already in $F$. That would make the two-row span zero. Also the two families cannot both lie in one projective plane: the two neighbor cliques would then gain at most three ranks over $F$, and this transfers to $C$. After adding both cliques, the stars gain at most six, since over its own clique each center contributes at most three. Submodularity applies even with overlapping neighbor sets. The original ten spokes gain ten in $C$, a contradiction.
+
+The two families must have one of the following forms over the algebraic closure of the field of exterior coordinates.
+
+1. All lines in both families pass through the same fixed projective point. In row language both stars impose one fixed common linear condition for every generic choice of either center.
+2. The two families belong to opposite rulings of one smooth quadric in $\mathbb P^3$. Each family is dense in its one-parameter ruling. Two different lines within one ruling are disjoint; each meets every line of the other ruling.
+
+Here is a proof of the dichotomy. Represent each line by the exterior product of a basis of its two compatibility rows, up to scale. These Plücker points lie in the Klein quadric in the projectivization of $\bigwedge^2W^*$. The product of one Plücker vector from each family is zero because the lines meet, for independently varying centers. The wedge pairing on the six-dimensional vector space is nondegenerate. The two vector spans are orthogonal under this pairing, so one has dimension at most three. Each image has irreducible closure, being a rational image of center-position space.
+
+If the smaller projective span is a line, it is a pencil of lines through a point in a plane: its distinct Plücker points lie on the Klein quadric and the whole projective line is on it. If the span is a plane contained in the Klein quadric, its represented lines all pass through one point or all lie in one plane. Indeed they meet pairwise. Two determine an intersection point and a plane; a line meeting both either passes through that point or lies in that plane. A family contained in a plane with no common point forces every opposite line into that same plane, which was excluded. If the first family passes through $O$ and some opposite line misses $O$, each first line lies in the plane joining $O$ to that opposite line. It is then a varying pencil. Any line meeting the entire pencil either passes through $O$ or belongs to its plane. Irreducibility and the assumed opposite line missing $O$ force the opposite family into the same plane, again excluded. This gives case 1.
+
+The other possibility is a spanning plane whose intersection with the Klein quadric is a nonsingular conic. A reducible or doubled conic could not contain a plane-spanning irreducible image. The quadratic form on this three-dimensional vector span is nondegenerate, and its orthogonal complement is likewise nondegenerate of dimension three. Distinct points on the nonsingular conic represent skew lines since they cannot be mutually orthogonal. Choose three such lines in the first family. To see the ruling directly, take the first two as the axes $U\oplus0,0\oplus U$ in a four-space, and the third as the graph of the identity after identifying the two two-spaces. Their common transversals are exactly the joins of $(u,0)$ to $(0,u)$ for $[u]\in\mathbb P(U)$. These sweep out the smooth quadric of proportional coordinate pairs. The opposite family varies, so it is dense in those transversals. Every first line meets them all, hence is in the opposite ruling (the same argument with three transversals interchanged). This gives case 2.
+
+This leaves two specific targets for a general proof. A proof along this route must exclude both a fixed common condition and a pair of opposite rulings for independently placed centers, using the fact that the exterior arises from an actual smaller graph with equal ordinary edge matroids. The rank test in Section 7 already does this for the stated small all-affine cases. Neither the incidence classification alone nor the finite bound settles the two possibilities for arbitrary exteriors.
+
+**Checks and status.** The exact rational checks are in [the replay script](../../graver/check_anchor_pivots.py). Run `python -B -m graver.check_anchor_pivots` from the project directory. They check the pencil identities and generic nonvanishing certificates. The all-orders anchor exclusion is the symbolic argument in Sections 1–5. Sol 6.2 high checked the written spatial argument, the cofactor comparison including exceptional pole cases, the affine bounds and the final incidence classification. This is an internal research result pending external proof review.

@@ -1,0 +1,139 @@
+# A charge proof at deficit zero
+
+December 19, 2026 · Codex integration of one focused round with four Astra leads
+
+**Internal conditional theorem.** For the selected first-discrepancy circuit under the inputs below, at least twelve lows are nonaffine pivots. In particular the all-affine case is excluded at every order, including repeated five-sets. The argument supplies the weaker alternative allowed by the [strategic audit §5](../2026-12-19-strategy-lead/AUDIT.md#5-decision-after-independent-review).
+
+**Open.** Literal Lemma L asks that every other neighbor of an affine low touching a degree-six vertex have degree at least eight. We leave possible degree-six twins and certain degree-seven neighbors. Neither has been realized in a first discrepancy. The proof pays for both. It does not exclude configurations with at least twelve pivots or settle Graver's conjecture.
+
+## 1. Scope and prior inputs
+
+Let $D$ be a cofactor-independent generic spatial circuit on $n$ vertices with $3n-6$ edges. Work over generic placements in characteristic zero. Use the following [first-discrepancy inputs](../2026-12-19-strategy-lead/AUDIT.md) for this witness only.
+
+* The two matroids agree on smaller orders. Lows have degree five, all other vertices have degree at least six, and lows are nonadjacent. The low classification is affine or pivot.
+* We use [Round 6 §1](../2026-12-19-r6-lead/REPORT.md) including terminal injection, at most four affine lows per neighborhood, [privacy at six](../2026-12-19-r6-pair/REPORT.md) (all adjacent affine lows have the same neighborhood), and [at most five affine neighbors at seven](../2026-12-19-r6-seven/REPORT.md). Keep the earlier [review qualifications](../2026-12-19-strategy-lead/AUDIT.md#6-review-scope-and-corrections). No change of witness is used.
+* Use the [adjacent-deletion theorem ONE](../2026-12-19-r6-lead/ONE.md), recalled below, and the [cyclic-flat cover, rank formula and repaired incident inequality](../2026-12-19-codex-coordination/HINGES.md). The reduction from arbitrary first failure to this setting still depends on the earlier conditional positive-deficit exclusions. We do not reprove them here.
+
+Take an affine low $i$ and a degree-six neighbor $h$. Set
+$$
+ A=N_D(i)-h,\qquad B=N_D(h)-i,\qquad F=D-i-h.
+$$
+Use vertex names for homogeneous lifts, $x$ for the lift of $h$, $y_i$ for that of $i$. Write $V_v$ for augmented velocity, with $v^tV_v=0$, and $s_{uv}=u^tV_v+v^tV_u$ for strain. A skew map is a rigid motion. The motion space $W$ of $F$ modulo rigid motions has dimension four. Interpolate $V_a=T a$ on the four-point basis $A$ and put $Q_w(y)=y^t T y$ on a motion $w$. ONE gives
+$$
+ V_b=-T^t b+c_b d_w,\qquad Q_w(b)=c_b d_w(b),\qquad
+ s_{ab}=c_b d_w(a).
+$$
+Here $d_w$ is a covector written as a column, linear in $w$, of image rank three or four. The five by five matrix with rows $(b^t,c_b)$ is invertible. The active labels have $c_b\ne0$. There are at least two, since the solution of $\sum t_b b=y_i,\ \sum t_b c_b=0$ has every $t_b\ne0$ by circuit support. Restoring $h$ gives exactly the two-space $d_w(x)=Q_w(x)=0$, on which $w\mapsto Q_w$ is injective. In particular
+$$
+ \operatorname{rank}(w\mapsto Q_w)\ge3. \tag{1}
+$$
+Indeed evaluation at the fresh $x$ cuts a nonzero quadric space by one and must leave at least two dimensions.
+
+**No overlap.** As in [Astra C](../2026-12-19-L-lower/HANDOFF.md), any overlap forces rank four by ONE. Self gives $c_o=0$ there, so $(T+T^t)o=0$. At two or more overlaps the descended quadrics through the remaining $A$ points have dimension at most one. At one overlap, with $m$ active labels, the descended ternary quadrics vanish at the projections of three other $A$ and $4-m$ other inactive $B$ points. Generic evaluations give dimension at most $6-3-(4-m)=m-1$. But on $\ker Q$, $d_w$ annihilates all $m$ active points, giving nullity at most $4-m$ by injectivity of $d$. The bounds sum to three. Hence $A,B$ are disjoint. Generic evaluation counts here and below follow by testing coordinate vectors and their pair sums, or by extending independent evaluations since squares span the symmetric square.
+
+**Loss on a flat.** For any closure $E$ used below on $V(F)$, let $s$ count its maximal cliques of size at least five through a vertex $v$, $u$ its incident edges outside them, and $p$ the repeated incident-edge excess. Then
+$$
+ r(E)-r(E-v)\ \ge\ 3s-p+u,\qquad
+ 2p\le 3s-4\quad(s\ge2). \tag{2}
+$$
+Indeed stripping coloops leaves a cyclic flat (its closure stays in $E$ and cannot recover a coloop). Its large cliques are unchanged since every edge in a $K_5$ is cyclic, and uncovered edges are coloops by the cover theorem. Apply the repaired incident inequality there. On deletion truncate the cliques through $v$, keeping even the resulting four-sets. The sum of truncated ranks less remaining repeated-edge excess bounds their union rank above by reverse shelling, as in HINGES. Add surviving uncovered edges and subtract this upper bound from the original rank formula. This proves (2) without assuming equality on the deletion. Smaller-order agreement allows both spatial and cofactor arguments on these flats.
+
+## 2. Rank four and the dependence on one placement
+
+All cross bars together make $F$ rigid, as the audit warned. Instead fix $a\in A$ with $\deg_D(a)\le7$ and write $y$ for its variable lift. Use the flat
+$$
+ E=\operatorname{cl}(F+ab_0),\qquad c_{b_0}\ne0.
+$$
+It has motion space $d_w(a)=0$. All five $aB$ bars belong to it. The active ones are parallel nonloops after contracting $F$, hence cyclic in $E$. The graph $F+ab_0$ is an independent spanning set of $E$.
+
+**The ratios of $c$ are independent of $y$** ([Astra B](../2026-12-19-L-identities/HANDOFF.md)). Put $G=F-a$, $k=\deg_F(a)\in\{5,6\}$. Over the retained field the motions $U$ of $G$ modulo rigid motions have dimension $k+1$. Restoration of $a$ gives a four-space $U(y)$ by unique extension. Cross strains on $(A-a)\times B$ define a fixed map $H$ on $U$. On $U(y)$ its image is three independent copies of the line of $c(y)$, by surjectivity of $d$. Thus $\operatorname{rank}H\le k$. If two independent generic placements gave different lines, their images would force $k=6$ and $\operatorname{im}H$ to be three copies of a fixed plane, defined over the retained field by projection. The one-dimensional kernel of $H$ then belongs to $U(y)$.
+
+In this case the three restoration rows span in fixed coordinates on $\operatorname{im}H^*$ the space of triples of multiples of a varying pair $(u(y),v(y))$ annihilating that line. Interpolate velocities on four of the six points of $N_F(a)$ by $T_0$. The other two labels $z$ give linear rows $y^t(V_z+T_0^tz)$ and self gives the quadratic row $y^tT_0y$. The rows are generically independent. One nonzero coordinate pair of the first linear row represents $(u,v)$ by two independent linear forms, since the ratio varies. They are coprime. Hence both linear rows are triples of multiples by constant vectors, and the quadratic row has a linear multiplier vector.
+
+Reduce that last vector modulo the two constant vectors. At each of the four interpolation points the quadratic row vanishes. At either extra point it equals the corresponding linear row evaluated there by self. Thus the reduced vector vanishes on all six points except possibly where $u=v=0$. At most two generic lifts lie there. Four others span, so the reduced linear vector is identically zero, contrary to row independence. This proves constancy in $y$ after normalizing $c_{b_0}=1$.
+
+**At most one pair internal to $B$ lies in $E$** ([Astra A](../2026-12-19-L-partial/HANDOFF.md)). If two pairs were present, for motions of $E$ prescribe the following ten data on $Q$.
+* It vanishes at $A-a$.
+* Its values on $B$ are $c_b d(b)$.
+* At each chosen pair $b,j$ its symmetric polarization satisfies $2Q(b,j)=c_b d(j)+c_j d(b)$.
+
+The five squares and two mixed products on $B$ are independent. Take four lifts containing both pairs as basis. The remaining square has every mixed coefficient nonzero. Three generic squares from $A-a$ complete a basis. Thus the data determine $Q_d$ linearly for all covectors $d$, independently of $y$. For every generic $y$ and every $d$ killing $y$, surjectivity supplies a motion of $E$, so $Q_d(y)=0$. The four quadratic coefficients of $d$ are everywhere proportional to the coordinates of $y$ by vanishing minors. Coprimality gives $Q_d(y)=L(y)d(y)$ with a common linear form. Its values on $B$ give $L(b)=c_b$, contrary to invertibility in §1.
+
+## 3. Rank four and the degree-seven budget
+
+We prove that $a$ cannot have degree six, and at degree seven can have at most four affine low neighbors. Throughout, a flat, clique or active support chosen at generic placements retains its labels on independent generic copies, by invariance of generic ranks and rational nonvanishing.
+
+**The incidence possibilities.** In (2) at $a$ the loss is at most $\deg_D(a)$ by the spanning set $F+ab_0$. There is at least one large clique through $a$ since active edges are cyclic. We have $s+u\ge4$ because only one pair from $B$ can share a clique. If $s\ge3$, (2) gives at least eight (for $s=3$ use $u\ge1$). If $s=2$ only $u=2,p=1$ survives, with loss seven. If $s=1$ then $u=3$ or $4$, with loss at least six or seven respectively. The sole clique contains exactly two active labels and no other $B$ labels. All remaining $aB$ edges are uncovered coloops, so are in $F$.
+
+Whenever the lower bound equals $\deg_D(a)$, $G=F-a$ spans $E-a$ by independence and rank subtraction. Each clique with $a$ removed is then rigid on $G$. In such a clique at most three $F$-neighbors of $a$ occur, since four bars to a rigid set would be dependent over $G$. At most two occur if an active label is present, since three fix $a$ relative to that set.
+
+If two distinct zero-strain spokes to labels $z_1,z_2$ of that rigid set hold on $F$, strains to other labels $b$ in the clique are proportional, on each motion, to the determinants $[a\,z_1\,z_2\,b]$ of their four lifts. In the clique's stationary frame the velocity covector at $a$ kills $a,z_1,z_2$. Thus with two active labels in the clique even two such zero spokes are impossible. Their active strain ratio would vary with $a$ because the two determinant forms define distinct planes, contradicting §2. This excludes $s=1,u=4$ and also $s=1,u=3$ at degree six, since at least two $F$-neighbors then belong to the clique.
+
+**Two cliques.** They share $a$ and one other vertex $v$. At least four distinct $F$-neighbors of $a$ lie in their union since only two incident edges are uncovered. With at least three active points, the two cliques must have active labels in both and two in one. Their neighbor capacities sum to at most three. Hence there are exactly two active points.
+
+If one clique contains both, the neighbor counts must be one and three with disjoint lists. The three fix $a$ relative to the second clique, so $av$ has zero strain on $F$. In the first clique this gives a second zero spoke distinct from its one $F$-neighbor, impossible by the determinant argument. This also handles a putative active shared vertex.
+
+Otherwise the active labels $b_1,b_2$ occur exclusively in their respective cliques. Each has two $F$-neighbors of $a$, giving disjoint pairs $Z,W'$ neither containing $v$. On a motion with $d_w(a)\ne0$, equate the two determinant expressions for the strain on $av$. This yields
+$$
+ \frac{c_{b_1}}{c_{b_2}}=
+ \frac{[a\,Z\,b_1][a\,W'\,v]}{[a\,Z\,v][a\,W'\,b_2]} .
+$$
+The four triples are distinct and generic, so the linear factors in $a$ are pairwise nonproportional. This contradicts §2.
+
+**One clique, three uncovered edges, degree seven.** Write $K$ for the clique, $b,b'$ for the two active labels. Of the six $F$-neighbors of $a$, the three outside the clique are the inactive $B$ labels. The other three form a set $Z$ in $K$ disjoint from $B$. Suppose $a$ has five affine low neighbors. Besides $i$, four are in $F$, so some $j\in Z$ is an affine low. It lies outside $A\cup B$ by nonadjacency and the description of $Z$.
+
+The ratio $c_b/c_{b'}$ is independent also of $j$. Indeed deleting $j$ from $F$ removes five edges and leaves six motions modulo rigid motions. The full $A\times B$ cross array is defined on them over the retained field. Two independent generic restorations of $j$ with different lines of $c$ would place two disjoint four-spaces in this six-dimensional image, impossible. This argument allows other lows to be pivots.
+
+The restriction to $K-a$ of motions of $G$, modulo rigid motions there, has dimension at most one. Indeed $r(E-a)-r(G)\le7-6=1$. Its image on motions from $F$ is nonzero, since otherwise the three $Z$ spokes would fix $a$ relative to the clique and kill both active strains. Choose a representative $(U_z)$ of the resulting line on $K-a$ over the field omitting $a$. For each generic $a$, take a motion of $F$ with $d_w(a)\ne0$. Rescale it and subtract a rigid motion to have exactly these velocities on $K-a$.
+
+For $z\in Z\cup\{b,b'\}$ put $\gamma_z=0$ on $Z$ and $\gamma_z=c_z$ otherwise. Solve
+$$
+ z^t V_a-\gamma_z\,\delta=-a^t U_z,\qquad \delta=d_w(a). \tag{3}
+$$
+The five by five matrix is invertible. Singularity would mean that $\gamma$ is the evaluation of a linear form killing $Z$, hence $c_b/c_{b'}=[Z\,b]/[Z\,b']$. That ratio varies with $j$ because the triples formed by $Z-j$ and either active label span distinct planes. This contradicts independence in $j$.
+
+The matrix and $U_z$ are independent of $a$, so $V_a=S a$ and $\delta=L^t a$ for fixed $S,L$. Self for generic $a$ makes $S$ skew. Comparing coefficients in (3) gives $U_z=S z+\gamma_z L$. Self at the two active labels gives $b^t L=b'^t L=0$. Thus $bb'$ has zero strain on the entire restriction line, hence throughout $F$.
+
+Finally let $d_w$ kill $b,b'$. These motions form a two-space by rank four. Their quadrics vanish at all nine $A,B$ points. Their polar value at $b,b'$ vanishes too, since $s_{bb'}=0$. Those ten evaluations are independent. Take the chosen pair among four basis points and the five remaining points at the five basis-pair sums omitting that pair to witness this. Thus $Q_w=0$ on a two-space, contradicting (1). This proves the asserted degree-seven budget. We have used the presence of $j$ only to rule out singularity in (3).
+
+## 4. Rank three
+
+Here we can use all cross bars. Their closure with $F$ leaves a one-dimensional motion space $\ker d$. By ONE a nonzero such motion gives a nonzero quadric through the nine points of $A\cup B$. It has nonzero polarization at every pair within either side, by the ten-evaluation test in §3 for each chosen pair. Since $T$ and $-T^t$ act on the two sides, no same-side pair lies in this flat.
+
+For $a\in A$ with $w\mapsto d_w(a)$ nonzero there are at least two active cyclic spokes by parallelism as before. They need distinct large cliques, and $s+u\ge5$ since no clique contains two $B$ points. Thus (2) gives loss at least $7+\lceil s/2\rceil\ge8$. A spanning set uses $F$ and one representative at each of three distinct $A$ points with independent evaluations. Its incidence at $a$ is at most $\deg_D(a)$.
+
+At most one $a$ has identically zero evaluation. If it exists, the other three evaluations are independent and span without it. Loss there is at most $\deg_D(a)-1$. For $s\ge2$ the lower bound is eight, and for $s=1$ it is at least seven. Thus degree at most seven forces $s=0$. All five $aB$ edges are coloops of the flat and belong to $F$. There can be no additional edge at $a$ in $F$. Indeed, with $x=\sum\alpha_v v$ over $A$ and the weights of §1, the identity on arbitrary allowed velocities is
+$$
+ s_{ih}-\sum_{v\in A}\alpha_v s_{iv}-\sum_{b\in B}t_b s_{hb}
+ =-\sum_{v\in A,b\in B}\alpha_v t_b s_{vb}.
+$$
+The right side vanishes on motions of $F$ by $\sum t_b c_b=0$, so it is a combination of $F$ rows. A coloop outside the cross set cannot appear in that combination. The resulting stress on $D$ has coefficient one at $ih$, so full support precludes such an extra edge. Thus the exception is a degree-six twin $a$ with $N_D(a)=N_D(h)=B\cup\{i\}$. The other three members of $A$ have degree at least eight.
+
+**Extra capacity in the twin case** ([Astra D](../2026-12-19-L-charge/HANDOFF.md)). At any active $b$ the three cyclic spokes to $A-a$ require three distinct large cliques. The coloop $ab$ is uncovered. Formula (2) gives loss at least $9-2+1=8$. Use the three representatives at a different active $b'$ to span without adding incidence at $b$. Then $\deg_F(b)\ge8$, so $\deg_D(b)\ge9$. In particular at least two such high vertices are adjacent to both twins.
+
+## 5. Paying every unit
+
+Group affine lows by their common neighborhood. Write $t\le4$ for group multiplicity. Each low sends one unit. Pivots send nothing.
+
+| Degree-six neighbors in the five-set | Payment per affine low |
+|---|---|
+| None | A fifth to each of the five neighbors |
+| One | A quarter to each of the other four |
+| Two | A quarter to each of the other three, and an eighth to each of two active vertices from §4 chosen once for the group |
+
+These cases exhaust the possibilities by §§3–4. For twins fix one witness low for the group. The two selected recipients lie outside the five-set by disjointness and have degree at least nine. Each receives $t/8\le1/2$ extra, charged at most a quarter on each of its two edges to the twins. Those edges join high vertices. They are distinct across groups because a degree-six vertex adjacent to an affine low is private to its group. Thus these payments never spend the same edge capacity twice or use an edge already paying an ordinary low contribution.
+
+Degree six receives zero. At degree seven, if any quarter arrives, §3 bounds the number of affine neighbors by four, since §4 allows no such recipient. Otherwise the Round 6 bound allows at most five fifths. Both totals are at most one. At degree $d\ge8$ all receipts together cost at most a quarter per incident edge, so total at most $d/4\le d-6$. This includes multiplicities one through four and any mixture with pivots.
+
+With $\ell$ lows and $P$ pivots we obtain
+$$
+ \ell-P\ \le\ \sum_{\mathrm{high}\ v}(\deg_D(v)-6)
+ =2(3n-6)-6n+\ell=\ell-12 .
+$$
+Consequently $P\ge12$. This is a necessary structural condition on the selected witness. The argument uses no minimum-order estimate beyond smaller-order agreement.
+
+## 6. Evidence and stopping point
+
+This round is a mathematical argument. It supplies no graph realization, computational search or external referee verdict. The [rank-four placement proof](../2026-12-19-L-identities/HANDOFF.md), [partial closure](../2026-12-19-L-partial/HANDOFF.md), [rank-three proof](../2026-12-19-L-lower/HANDOFF.md) and [twin budget](../2026-12-19-L-charge/HANDOFF.md) were separate assignments. Codex supplied the two-clique hinge and one-clique interpolation finishes in §3, checked by the corresponding leads. The [additional Astra check](../2026-12-19-L-sol-check/HANDOFF.md) covers constancy, the pair test and one-clique interpolation. The [Sol check](../2026-12-19-L-sol-final/HANDOFF.md) concerns the final charge and one-clique case. These are internal checks. The initial stopping points in the individual notes are superseded only to the extent proved here.
+
+The authorized round ends at the charge conclusion. Literal L remains open for twins and the degree-seven case with three uncovered edges where the invertibility argument is unavailable. No next pivot mechanism is asserted. The next useful action is independent review of §§2–5 against ONE and the repaired cyclic-flat incidence bound. For the preceding reduction retain the [audit priorities](../2026-12-19-strategy-lead/AUDIT.md), especially deficit-one forcing and the transfer kernel.
